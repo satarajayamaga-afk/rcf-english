@@ -1808,7 +1808,12 @@ function RenderBlock($block) {
 
             $html += '<ul class="pcards pcards--books">'
             foreach ($b in $books) {
-                $html += '<li class="pcard pcard--book">'
+                # Each card carries its own anchor, so a notice or a page can
+                # link to one title rather than dropping the reader at the top
+                # of a shelf of forty books and leaving them to hunt.
+                $anchor = [string](P $b 'id')
+                if ($anchor) { $html += '<li class="pcard pcard--book" id="book-' + (E $anchor) + '">' }
+                else { $html += '<li class="pcard pcard--book">' }
                 $img = [string](P $b 'image')
                 if ($img) {
                     $html += '<div class="pcard__cover"><img src="' + (E (Url $img)) + '" alt="' + (E ([string](P $b 'imageAlt'))) + '" loading="lazy" decoding="async"></div>'
