@@ -93,8 +93,8 @@
     },
     {
       "id": "literature-orientation",
-      "title": "Literature Orientation: One-Month Course for New Teachers",
-      "published": false
+      "title": "Introduction to Literature for Teachers",
+      "published": true
     },
     {
       "id": "ielts",
@@ -127,12 +127,16 @@
       "groupFormat": "group",
       "duration": "Six months",
       "fee": "Fees available on request",
-      "registration": "soon",
+      "registration": "open",
       "language": "English",
       "materials": "A notebook, a device with an internet connection and a working microphone",
-      "whatsappMessage": "Hello, I would like information about the Primary Elocution Teachers' Diploma preparatory course at RCF Online Academy. Please send me the schedule, fees and registration details.",
+      "whatsappMessage": "Hello, I would like to join the new online batch of the Primary Elocution Teachers’ Diploma preparatory course starting on 7 January 2027. Please send me the registration details.",
       "featured": true,
-      "published": true
+      "published": true,
+      "startsOn": "2027-01-07",
+      "startDate": "Thursday 7 January 2027",
+      "places": "Limited to 15 seats",
+      "badge": "New batch"
     },
     {
       "id": "associate-diploma-online",
@@ -283,12 +287,12 @@
       "groupFormat": "group",
       "duration": "One month",
       "fee": "Rs. 5,000/=",
-      "registration": "open",
+      "registration": "closed",
       "language": "English",
       "materials": "The prescribed texts, a notebook and a device with an internet connection",
       "whatsappMessage": "Hello, I would like to join the O/L Literature 2026 RCF Final Paper Class starting on 3 November. Please send me the registration details.",
-      "featured": true,
-      "published": true,
+      "featured": false,
+      "published": false,
       "imageWidth": "1024",
       "imageHeight": "541",
       "time": "6.00 p.m. to 8.00 p.m.",
@@ -296,7 +300,6 @@
       "startsOn": "2026-11-03",
       "places": "Limited to ten students",
       "day": "Every Tuesday",
-      "badge": "New",
       "registrationUntil": "2026-11-08"
     },
     {
@@ -328,24 +331,35 @@
       "id": "literature-orientation-online",
       "course": "literature-orientation",
       "page": "rcf-classes/literature-orientation/",
-      "title": "Literature Orientation: One-Month Course for New Teachers",
+      "title": "Introduction to Literature for Teachers",
       "subject": "Teaching English Literature",
-      "level": "Teacher training",
+      "level": "Teacher development",
       "teacher": "Rohana Fernando",
       "description": [
-        "A one-month orientation course for teachers who are new to teaching English Literature, and for teachers asked to take a Literature class for the first time.",
-        "It covers how a Literature lesson is planned and taught, how students are shown to build an answer rather than retell a story, and how written answers are marked and corrected."
+        "A one-month online course for teachers who are new to teaching English Literature, and for teachers asked to take a Literature class for the first time.",
+        "It covers the fundamentals of literature and its genres - poetry, prose, drama and the novel - the elements of literature, and a brief introduction to the Grade 9, 10 and 11 Literature syllabuses. It then works on analysis and interpretation, lesson planning, teaching strategies and classroom activities, and the study resources a Literature teacher needs, with techniques for analysing texts and guiding students practised on selected texts."
       ],
       "audience": "Teachers new to teaching English Literature, and teachers taking a Literature class for the first time",
       "delivery": "online",
       "groupFormat": "group",
       "duration": "One month",
-      "fee": "Contact us for details",
-      "registration": "soon",
+      "fee": "Rs. 5,000/=",
+      "registration": "open",
       "language": "English",
       "materials": "A notebook and a device with an internet connection",
-      "whatsappMessage": "Hello, I would like information about the Literature Orientation: One-Month Course for New Teachers at RCF Online Academy. Please send me the schedule, fees and registration details.",
-      "published": false
+      "whatsappMessage": "Hello, I would like to join the Introduction to Literature for Teachers course at RCF Online Academy. Please send me the registration details.",
+      "published": true,
+      "registrationUntil": "2026-12-15",
+      "day": "Every Tuesday",
+      "time": "6.00 p.m. to 8.00 p.m.",
+      "startDate": "Tuesday 8 December 2026",
+      "startsOn": "2026-12-08",
+      "image": "assets/img/classes/introduction-to-literature-for-teachers.jpg",
+      "imageAlt": "Poster for Introduction to Literature for Teachers at RCF Online Academy: a one-month online course starting Tuesday 8 December, 6 to 8 p.m., covering genres, elements of literature, analysis and interpretation, teaching strategies and study resources",
+      "imageWidth": "800",
+      "imageHeight": "886",
+      "featured": true,
+      "badge": "New"
     }
   ]
 }

@@ -6,7 +6,7 @@
 //
 // IMPORTANT - "shared" assumes the folder is link-viewable.
 //
-// The sixty documents live in the Drive folder "Grammar Lesson Plans New
+// The documents live in the Drive folder "Grammar Lesson Plans New
 // Batch 1" (id 1khAQj4RRXIjn1WanqNXDU9Aqu0tswtSQ). They were created private,
 // and a private file turns every download button into a "You need access"
 // page. The folder must therefore be shared as
@@ -132,6 +132,13 @@ module.exports = {
     "19-A1": "1e8b8r9d6nSi5GvCqoevNcoh5kRF-nUZvlCAdGESgW_4",
     "19-A2": "1QZD2SV3sNZczl7c9aA65pMrKv-IKhoopc3XKlRaDBN0",
     "19-B1": "1cigxjh2FSULeD8fwsrYxNpdN9CkpFDhSTGLhF_R7a1o",
-    "19-B2": "15Fz0wg0DC4jxVFmGxwoXfY2PKEuY0uP3JcaC5K6VRpg"
+    "19-B2": "15Fz0wg0DC4jxVFmGxwoXfY2PKEuY0uP3JcaC5K6VRpg",
+    "19-C1": "1hARcNbTRx39nWbrTbcoCE_TbQ71atTIXiS3SiCQPoHg",
+
+    "20-A1": "1ONQ1AfO98JdGKnHl4NKTxp3yO3rJ9LeitW8DeJXyGgQ",
+    "20-A2": "1xe5GaKoK8p5VOihSOCB5po_iKgIRtUA_cfnn7rjHF8g",
+    "20-B1": "1Auu2vyvvTmcbBJ7dYxgovxgsFGij4Ol8iWOwrY3SZ74",
+    "20-B2": "1YYoDSacb58yU8hYZquEe7w7uURCwTZBTZW2SBcJPIG8",
+    "20-C1": "1dSffL8HporYXyegwCDPPegosyU8zlEZXuTslqV3qXIo"
   }
 };

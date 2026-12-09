@@ -37,7 +37,12 @@ const slugify = (s) => String(s)
 // name a teacher would actually search for.
 function shortName(point) {
   const paren = (point.match(/\(([^)]+)\)\s*$/) || [])[1] || "";
-  const base = point.replace(/\s*\([^)]*\)\s*$/, "").trim();
+  let base = point.replace(/\s*\([^)]*\)\s*$/, "").trim();
+  // A bracketed list of examples in the middle of the name ("Position of
+  // Adverbs of Frequency (always, usually, never) and Time Expressions") is
+  // dropped the same way a trailing one is. Left in, the comma cut below
+  // slices through it and leaves "... Frequency (always".
+  base = base.replace(/\s*\([^)]*,[^)]*\)/g, "").replace(/\s{2,}/g, " ").trim();
   // A trailing parenthesis that names the thing ("(Historic Present)") beats a
   // long description of it. A trailing parenthesis that only lists examples
   // ("(in, on, under ...)") does not, and those are the long ones.
@@ -55,7 +60,9 @@ function shortName(point) {
       s = parts.join(sep);
     }
   }
-  return s;
+  // Whatever the cuts above did, never hand back half a bracket.
+  if (s.includes("(") && !s.includes(")")) s = s.split("(")[0].trim();
+  return s.replace(/[,;:/]$/, "").trim();
 }
 
 const sentence = (s) => {

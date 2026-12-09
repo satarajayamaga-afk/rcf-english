@@ -1776,12 +1776,26 @@ function RenderBlock($block) {
             # bookCategory lets one page show several labelled shelves.
             $wantCat = [string](P $block 'bookCategory')
             $wantChan = [string](P $block 'bookChannel')
+            # bookIds names particular titles, for a page that puts one book
+            # beside something of its own - sample lessons from it, say -
+            # rather than showing a whole shelf. The order given is the order
+            # shown, so the page controls it, not the order of the data file.
+            $wantIds = @(AsList (P $block 'bookIds') | ForEach-Object { [string]$_ } | Where-Object { $_ })
             $books = @()
             foreach ($b in $publicationBooks) {
                 if ((P $b 'published' $true) -ne $true) { continue }
                 if ($wantCat -and ([string](P $b 'category')) -ne $wantCat) { continue }
                 if ($wantChan -and ([string](P $b 'channel' 'pdf')) -ne $wantChan) { continue }
+                if ($wantIds.Count -and $wantIds -notcontains [string](P $b 'id')) { continue }
                 $books += $b
+            }
+            if ($wantIds.Count) {
+                $books = @($wantIds | ForEach-Object { $id = $_; $books | Where-Object { ([string](P $_ 'id')) -eq $id } })
+                foreach ($id in $wantIds) {
+                    if (-not ($publicationBooks | Where-Object { ([string](P $_ 'id')) -eq $id })) {
+                        [void]$script:Warnings.Add("publications.json: bookIds asks for '$id', which is not a book in the file")
+                    }
+                }
             }
 
             $html = (SectionOpen $block) + (SectionHead $block)

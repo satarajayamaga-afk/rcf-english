@@ -528,7 +528,18 @@ function guidePage(mod) {
 // by their titles and descriptions, and KNOWN_PAIRS below lets the duplicate
 // check pass them.
 const SUPERSEDED = {};
-const redirects = Object.entries(SUPERSEDED).map(([from, to]) => ({
+
+// A plan whose name was tidied after it went live keeps its old address, which
+// is the one Google and anyone's bookmarks already hold. Unlike SUPERSEDED the
+// plan itself stays: only the address it used to answer on is redirected.
+const RENAMED = {
+  "gerunds-and-infinitives/a2-verb-ing-or-verb-to-enjoy-finish":
+    "gerunds-and-infinitives/a2-verb-ing-or-verb-to",
+  "phrasal-verbs/b2-the-meanings-of-particles-up-down-out-off":
+    "phrasal-verbs/b2-the-meanings-of-particles"
+};
+
+const redirects = Object.entries({ ...SUPERSEDED, ...RENAMED }).map(([from, to]) => ({
   slug: `${BASE}/lesson-plans/${from}`,
   title: "Lesson plan",
   kind: "redirect",

@@ -63,5 +63,17 @@ module.exports = {
   "17-C1": { topic: "Stance Adverbs and Collocations" },
 
   // "Advanced Linkers and Cohesion in Academic Writing".
-  "18-C1": { topic: "Advanced Linkers and Cohesion" }
+  "18-C1": { topic: "Advanced Linkers and Cohesion" },
+
+  // "The Meanings of Particles (up, down, out, off, over) and Phrasal Verbs
+  // at Work" - the second half is where the plan sets the lesson, not a
+  // second grammar point.
+  "16-B2": { topic: "The Meanings of Particles" },
+
+  // "... and Time Expressions" is the same position rule applied twice.
+  "20-A2": { topic: "Position of Adverbs of Frequency" },
+
+  // "... and the Order of Manner, Place and Time" - the shortener cuts this
+  // anyway; cutting it here says so deliberately.
+  "20-B1": { topic: "Verbs with Two Objects" }
 };
