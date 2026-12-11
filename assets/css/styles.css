@@ -4165,7 +4165,9 @@ body.sviewer-open { overflow: hidden; }
 .pcard__meta { margin: 0 0 var(--sp-2); font-size: var(--step--1); color: var(--ink-700); }
 .pcard__text { margin: 0 0 var(--sp-2); font-size: var(--step--1); }
 .pcard__source, .pcard__note { margin: 0; font-size: var(--step--1); color: var(--ink-500); }
-.pcard__price { margin: var(--sp-2) 0 0; font-weight: 700; color: var(--navy-800); }
+/* Price carries the weight it does on a retailer’s shelf: after the cover
+   and the title it is the next thing a buyer looks for. */
+.pcard__price { margin: var(--sp-2) 0 0; font-size: var(--step-1); font-weight: 700; color: var(--navy-800); letter-spacing: -0.01em; }
 .pcard__go { margin: 0; padding: var(--sp-4); border-top: 1px solid var(--line); background: var(--surface-alt); }
 .pcard__go .btn { width: 100%; text-align: center; min-height: 44px; }
 
@@ -5979,3 +5981,13 @@ button.ee__sent:hover, button.ee__sent.is-on { background: #fff3c4; box-shadow: 
   color: var(--ink-700);
 }
 .tip__source[hidden], .tip__note[hidden] { display: none; }
+
+/* The cover and the title both go to the book’s own page, and a plain
+   link under the card says so in words for anyone who does not try
+   clicking the picture. */
+.pcard__coverlink { display: block; height: 100%; }
+.pcard__title a { color: inherit; text-decoration: none; }
+.pcard__title a:hover, .pcard__title a:focus-visible { text-decoration: underline; text-underline-offset: 2px; }
+.pcard__more { margin: var(--sp-2) 0 0; font-size: 0.86rem; font-weight: 600; }
+.pcard__more a { color: var(--navy-700); text-underline-offset: 2px; }
+

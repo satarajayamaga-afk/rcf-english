@@ -801,6 +801,12 @@ function RenderBlock($block) {
                 $html += '<li><h3>' + (Inline (P $item 'title')) + '</h3>'
                 $html += Paragraphs (P $item 'text')
                 $html += Bullets (P $item 'bullets')
+                # The product code sits under the button, not above the price.
+                # A buyer needs it when they pay, the way a retailer's own
+                # reference is there when you look for it, but it sells
+                # nothing and should not break up the cover, title and price.
+                $code = [string](P $b 'code')
+                if ($code) { $html += '<p class="pcard__code">Product code <strong>' + (E $code) + '</strong></p>' }
                 $html += '</li>'
             }
             return $html + '</ol></div></section>'
@@ -1814,9 +1820,25 @@ function RenderBlock($block) {
                 $anchor = [string](P $b 'id')
                 if ($anchor) { $html += '<li class="pcard pcard--book" id="book-' + (E $anchor) + '">' }
                 else { $html += '<li class="pcard pcard--book">' }
+                # Every published book has a page of its own, written by
+                # tools/book-pages/gen.js, and the cover and title link to it
+                # the way a retailer's shelf does. On the book's own page
+                # there is nothing to link to, so the card stays plain.
+                $bookPage = ''
+                if ($anchor -and ((P $b 'published') -eq $true)) {
+                    $cand = 'rcf-publications/' + $anchor
+                    if ($script:PageSlug -ne $cand) { $bookPage = $cand + '/' }
+                }
                 $img = [string](P $b 'image')
                 if ($img) {
-                    $html += '<div class="pcard__cover"><img src="' + (E (Url $img)) + '" alt="' + (E ([string](P $b 'imageAlt'))) + '" loading="lazy" decoding="async"></div>'
+                    $imgTag = '<img src="' + (E (Url $img)) + '" alt="' + (E ([string](P $b 'imageAlt'))) + '" loading="lazy" decoding="async">'
+                    if ($bookPage) {
+                        # aria-hidden on the cover link: the title right below
+                        # it goes to the same place, and a screen reader
+                        # reading the destination twice is noise.
+                        $html += '<div class="pcard__cover"><a class="pcard__coverlink" href="' + (E (Url $bookPage)) + '" tabindex="-1" aria-hidden="true">' + $imgTag + '</a></div>'
+                    }
+                    else { $html += '<div class="pcard__cover">' + $imgTag + '</div>' }
                 }
                 else {
                     # No cover supplied yet. A labelled placeholder, never a
@@ -1828,15 +1850,29 @@ function RenderBlock($block) {
                 $html += '<div class="pcard__body">'
                 $badge = [string](P $b 'badge')
                 if ($badge) { $html += '<p class="pcard__badge">' + (E $badge) + '</p>' }
-                $html += '<h3 class="pcard__title">' + (E ([string](P $b 'title'))) + '</h3>'
+                $bt0 = [string](P $b 'title')
+                if ($bookPage) { $html += '<h3 class="pcard__title"><a href="' + (E (Url $bookPage)) + '">' + (E $bt0) + '</a></h3>' }
+                else { $html += '<h3 class="pcard__title">' + (E $bt0) + '</h3>' }
                 $auth = [string](P $b 'author'); if ($auth) { $html += '<p class="pcard__author">by ' + (E $auth) + '</p>' }
                 $cat = [string](P $b 'category')
                 if ($cat) { $html += '<p class="pcard__tags"><span class="pcard__tag">' + (E $cat) + '</span></p>' }
                 $meta = @()
                 $aud = [string](P $b 'audience'); if ($aud) { $meta += (E $aud) }
                 $fmt = [string](P $b 'format');   if ($fmt) { $meta += (E $fmt) }
+                # The page count is what a buyer looks for after the cover and
+                # the title, so it belongs on the face of the card, not buried
+                # at the end of a paragraph. Only books that state one show it.
+                $pp = [string](P $b 'pages'); if ($pp) { $meta += (E ($pp + ' pages')) }
                 if ($meta.Count) { $html += '<p class="pcard__meta">' + ($meta -join ' &middot; ') + '</p>' }
-                $d = [string](P $b 'description'); if ($d) { $html += '<p class="pcard__text">' + (E $d) + '</p>' }
+                # The description lives on the book's own page now, not on
+                # thirty-eight cards at once. Where there is no page to send
+                # the reader to, the card still carries the text rather than
+                # losing it.
+                $d = [string](P $b 'description')
+                if ($d -and $bookPage) {
+                    $html += '<p class="pcard__more"><a href="' + (E (Url $bookPage)) + '">Read about this book</a></p>'
+                }
+                elseif ($d) { $html += '<p class="pcard__text">' + (E $d) + '</p>' }
                 $cn = [string](P $b 'coverNote')
                 if ($cn) { $html += '<p class="pcard__covernote">' + (E $cn) + '</p>' }
                 # ---- see inside ----------------------------------------------
@@ -1879,8 +1915,6 @@ function RenderBlock($block) {
                     $html += '<p class="psample__note">' + $samples.Count + ' sample page' + $(if ($samples.Count -ne 1) { 's' }) + ' from the book. Tap one to read it.</p>'
                     $html += '</div>'
                 }
-                $code = [string](P $b 'code')
-                if ($code) { $html += '<p class="pcard__code">Product code: <strong>' + (E $code) + '</strong></p>' }
                 # ---- availability and purchase -------------------------------
                 # A title is only offered for sale when availability says so.
                 # Anything else shows a plain 'in preparation' marker and NO

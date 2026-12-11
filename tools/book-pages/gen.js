@@ -1,0 +1,176 @@
+/* Builds one detail page per published book, the way a retailer's shelf
+   links each cover to its own product page.
+   Writes _src/pages/book-pages.json. Run from the repo root:
+       node tools/book-pages/gen.js
+   The shelf card links to rcf-publications/<id>/, and this file is what
+   puts a page there. Publish a book without re-running this and the
+   build's own link checker will report the dead link, so the two cannot
+   drift apart silently. */
+const fs = require("fs");
+const path = require("path");
+
+const ROOT = process.cwd();
+const SRC = path.join(ROOT, "data", "publications.json");
+const OUT = path.join(ROOT, "_src", "pages", "book-pages.json");
+
+function readJson(p) {
+  return JSON.parse(fs.readFileSync(p, "utf8").replace(/^﻿/, ""));
+}
+
+/* A <title> is used verbatim by the build, so it is cut here, not there.
+   Cut at the colon first - "The Prince and the Pauper: A Complete Study
+   Guide" keeps the part a reader searches for - and only fall back to a
+   word-boundary cut when there is no colon to use. */
+function fit(s, limit) {
+  if (s.length <= limit) return s;
+  const cut = s.slice(0, limit);
+  return cut.slice(0, cut.lastIndexOf(" ")).replace(/[,;:-]$/, "").trim();
+}
+
+/* A <title> is used verbatim by the build, so it is cut here, not there.
+   Cut at the colon first - "The Prince and the Pauper: A Complete Study
+   Guide" keeps the part a reader searches for - but back off to the full
+   title when the short form would collide with another book. Two pages
+   titled "A/L English Literature" help nobody, least of all a reader
+   choosing between them in a search result. */
+function metaTitle(title, taken) {
+  const SUFFIX = " | RCF Publications";
+  const LIMIT = 60;
+  const short = title.includes(":") ? title.split(":")[0].trim() : title;
+  const candidates = [
+    short + SUFFIX,
+    short,
+    fit(title, LIMIT),
+    fit(title.replace(/\s*\u2014.*$/, "").trim(), LIMIT)
+  ];
+  for (const c of candidates) {
+    if (c.length <= LIMIT && c.length > 10 && !taken.has(c)) { taken.add(c); return c; }
+  }
+  let base = fit(title, LIMIT), n = 2;
+  while (taken.has(base) && n < 20) { base = fit(title, LIMIT - 4) + " (" + n + ")"; n++; }
+  taken.add(base);
+  return base;
+}
+
+/* Meta descriptions want 120-160 characters. Whole sentences only: a
+   description chopped mid-clause reads as broken in a search result. */
+function metaDescription(desc, title) {
+  const sentences = desc.replace(/\s+/g, " ").match(/[^.]+\./g) || [desc];
+  let out = "";
+  for (const s of sentences) {
+    if ((out + s).length > 158) break;
+    out += s;
+  }
+  out = out.trim();
+  if (out.length < 70) out = (desc.replace(/\s+/g, " ").slice(0, 155).trim() + ".").replace(/\.\.$/, ".");
+  if (out.length < 50) out = `${title}, published by RCF Publications. ${out}`.trim();
+  return out;
+}
+
+function paragraphs(desc) {
+  /* The descriptions are one long paragraph. Break them for reading: a
+     900-character block on a page of its own is as hard to read as it
+     was on the card. */
+  const sentences = desc.replace(/\s+/g, " ").match(/[^.]+\./g);
+  if (!sentences || sentences.length < 4) return [desc];
+  const out = [];
+  let buf = "";
+  for (const s of sentences) {
+    buf += s;
+    if (buf.length > 300) { out.push(buf.trim()); buf = ""; }
+  }
+  if (buf.trim()) {
+    if (buf.trim().length < 90 && out.length) out[out.length - 1] += " " + buf.trim();
+    else out.push(buf.trim());
+  }
+  return out;
+}
+
+const data = readJson(SRC);
+const books = data.books.filter(b => b.published === true);
+if (!books.length) throw new Error("no published books");
+
+const seen = new Set();
+const takenTitles = new Set();
+const pages = [];
+const warnings = [];
+
+for (const b of books) {
+  if (!b.id) throw new Error(`book ${b.code} has no id`);
+  if (seen.has(b.id)) throw new Error(`duplicate book id: ${b.id}`);
+  seen.add(b.id);
+  if (!b.description) { warnings.push(`${b.code} has no description`); continue; }
+
+  const siblings = books
+    .filter(o => o.id !== b.id && o.category === b.category)
+    .slice(0, 3)
+    .map(o => o.id);
+
+  const blocks = [
+    /* The card itself carries the cover, the price and the Buy button, so
+       the page never restates them and they can never disagree. */
+    { type: "publications-catalogue", bookIds: [b.id], heading: "The book" },
+    { type: "prose", heading: "About this book", body: paragraphs(b.description) }
+  ];
+
+  if (siblings.length) {
+    blocks.push({
+      type: "relatedBooks",
+      books: siblings,
+      heading: "Others in this category",
+      text: [`More ${b.category.toLowerCase()} from RCF Publications.`]
+    });
+  }
+
+  blocks.push({ type: "payment-instructions", purpose: "publication", heading: "How to buy this book",
+                eyebrow: "Bank transfer",
+                intro: [`Open the panel below when you are ready to buy. Quote the product code ${b.code} so we know which book you have paid for.`] });
+
+  blocks.push({ type: "cards", heading: "Keep looking", columns: "2", items: [
+    { title: "All RCF Publications", url: "rcf-publications/", text: ["Every published title: school support books, study guides, grammar, spoken English and teacher lesson plan books."] },
+    { title: "Free lesson plans and resources", url: "teacher-resources/", text: ["Free material for teachers, including five complete lessons from each Teacher's Lesson Plan Book."] }
+  ] });
+
+  const heroBits = [b.audience ? `For ${b.audience.toLowerCase()}.` : "", b.pages ? `${b.pages} pages.` : "", b.price || ""].filter(Boolean);
+
+  pages.push({
+    slug: `rcf-publications/${b.id}`,
+    title: b.title,
+    metaTitle: metaTitle(b.title, takenTitles),
+    description: metaDescription(b.description, b.title),
+    tags: [b.category, "RCF Publications", b.author].filter(Boolean),
+    hero: { text: heroBits.join(" "), buttons: [
+      { label: "All publications", url: "rcf-publications/", style: "btn--ghost-light" }
+    ] },
+    blocks
+  });
+}
+
+/* Checks that would otherwise only show up as a bad page. */
+const longTitles = pages.filter(p => p.metaTitle.length > 60);
+const badDesc = pages.filter(p => p.description.length < 70 || p.description.length > 165);
+const dupTitle = new Map();
+for (const p of pages) dupTitle.set(p.metaTitle, (dupTitle.get(p.metaTitle) || 0) + 1);
+const dupes = [...dupTitle.entries()].filter(([, n]) => n > 1);
+
+const out = {
+  _readme: [
+    "GENERATED FILE - do not edit by hand.",
+    "Written by tools/book-pages/gen.js from data/publications.json.",
+    "One detail page for every published book, at rcf-publications/<id>/.",
+    "Add or change a book in data/publications.json, then re-run:",
+    "    node tools/book-pages/gen.js",
+    "and build. The cover and title on the shelf link to these pages."
+  ],
+  pages
+};
+fs.writeFileSync(OUT, "﻿" + JSON.stringify(out, null, 2).replace(/\n/g, "\r\n") + "\r\n", "utf8");
+
+console.log(`pages written: ${pages.length}`);
+console.log(`metaTitles over 60 chars: ${longTitles.length}`);
+longTitles.forEach(p => console.log(`   ${p.metaTitle.length}  ${p.metaTitle}`));
+console.log(`meta descriptions outside 70-165: ${badDesc.length}`);
+badDesc.forEach(p => console.log(`   ${p.description.length}  ${p.slug}`));
+console.log(`duplicate titles: ${dupes.length}`);
+dupes.forEach(([t, n]) => console.log(`   x${n}  ${t}`));
+warnings.forEach(w => console.log(`WARNING: ${w}`));
