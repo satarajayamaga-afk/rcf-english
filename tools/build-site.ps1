@@ -1101,6 +1101,14 @@ function RenderBlock($block) {
             $bank = $paymentBank
             $waNum = [string]$paymentConfig.whatsappInternational
             $waShow = [string]$paymentConfig.whatsappDisplay
+            # A page about one book can point the receipt at the number that
+            # book is ordered on, rather than the house number.
+            $ovNum  = [string](P $block 'whatsappInternational')
+            $ovShow = [string](P $block 'whatsappDisplay')
+            if ($ovNum -and $ovShow) { $waNum = $ovNum; $waShow = $ovShow }
+            elseif ($ovNum -or $ovShow) {
+                [void]$script:Warnings.Add("payment-instructions: whatsappInternational and whatsappDisplay must be given together. The site number is used.")
+            }
             $template = [string](P $purpose 'template')
             $waHref = 'https://wa.me/' + $waNum + '?text=' + [uri]::EscapeDataString($template)
 
@@ -1938,7 +1946,22 @@ function RenderBlock($block) {
                         $price = [string](P $b 'price')
                         if ($price) { $html += '<p class="pcard__price">' + (E $price) + '</p>' }
                         $html += '<p class="pcard__note">Instant delivery after payment confirmation.</p></div>'
-                        $wa = 'https://wa.me/' + [string]($script:Config.whatsappInternational)
+                        # Some titles are ordered on a number of their own -
+                        # a co-author's, say - so a book may override the
+                        # site's WhatsApp number. Both halves are overridden
+                        # together or not at all, so the number shown on the
+                        # button can never belong to a different line from
+                        # the one it dials.
+                        $bWaNum  = [string](P $b 'whatsappInternational')
+                        $bWaShow = [string](P $b 'whatsappDisplay')
+                        if (-not ($bWaNum -and $bWaShow)) {
+                            if ($bWaNum -or $bWaShow) {
+                                [void]$script:Warnings.Add("publications.json: '" + [string](P $b 'id') + "' sets only one of whatsappInternational / whatsappDisplay. Both are needed, so the site number is used.")
+                            }
+                            $bWaNum  = [string]$script:Config.whatsappInternational
+                            $bWaShow = [string]$script:Config.whatsappDisplay
+                        }
+                        $wa = 'https://wa.me/' + $bWaNum
                         # A message naming this exact book, its code and its
                         # price, so a buyer never has to explain what they want
                         # and payments can be reconciled to a title.
@@ -1947,7 +1970,7 @@ function RenderBlock($block) {
                         if ($code2) { $msg += ' (' + $code2 + ')' }
                         if ($price) { $msg += '. ' + $price }
                         $msg += '. Please send me the payment instructions.'
-                        $html += '<p class="pcard__go"><a class="btn btn--sm btn--whatsapp" href="' + (E ($wa + '?text=' + [uri]::EscapeDataString($msg))) + '" target="_blank" rel="noopener noreferrer">Buy on WhatsApp ' + (E $script:Config.whatsappDisplay) + '<span class="visually-hidden">, ' + (E ([string](P $b 'title'))) + ', opens in a new tab</span></a></p>'
+                        $html += '<p class="pcard__go"><a class="btn btn--sm btn--whatsapp" href="' + (E ($wa + '?text=' + [uri]::EscapeDataString($msg))) + '" target="_blank" rel="noopener noreferrer">Buy on WhatsApp ' + (E $bWaShow) + '<span class="visually-hidden">, ' + (E ([string](P $b 'title'))) + ', opens in a new tab</span></a></p>'
                     }
                 }
                 else {

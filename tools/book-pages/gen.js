@@ -33,6 +33,24 @@ function fit(s, limit) {
    title when the short form would collide with another book. Two pages
    titled "A/L English Literature" help nobody, least of all a reader
    choosing between them in a search result. */
+const stripParen = s => s.replace(/\s*\([^)]*\)\s*$/, "").trim();
+
+/* Two editions of one book differ only in the bracket at the end -
+   "(English Medium)" against "(Sinhala Medium)". Dropping the bracket to
+   shorten the title made them collide, and whichever was generated second
+   fell back to a vaguer form, so one page said which edition it was and
+   the other did not. Where a title without its bracket is shared, the
+   bracket IS the distinguishing part and has to be kept. */
+let sharedStems = new Set();
+function noteSharedStems(titles) {
+  const seen = new Map();
+  for (const t of titles) {
+    const s = stripParen(t);
+    if (s !== t) seen.set(s, (seen.get(s) || 0) + 1);
+  }
+  sharedStems = new Set([...seen].filter(([, n]) => n > 1).map(([s]) => s));
+}
+
 function metaTitle(title, taken) {
   const SUFFIX = " | RCF Publications";
   const LIMIT = 60;
@@ -43,9 +61,12 @@ function metaTitle(title, taken) {
      with no brand on it. So try the MOST specific form that fits before any
      shorter one, and prefer a longer, self-explaining title over a vague one
      that happens to carry the suffix. */
-  const noParen = title.replace(/\s*\([^)]*\)\s*$/, "").trim();
+  const noParen = stripParen(title);
   const short = title.includes(":") ? title.split(":")[0].trim() : title;
-  const bases = [...new Set([noParen, short, title])];
+  const paren = (title.match(/\(([^)]*)\)\s*$/) || [])[1];
+  const bases = sharedStems.has(noParen)
+    ? [...new Set([title, paren ? `${short} (${paren})` : short, short])]
+    : [...new Set([noParen, short, title])];
   const candidates = [];
   for (const b of bases) {
     if ((b + SUFFIX).length <= LIMIT) candidates.push(b + SUFFIX);
@@ -108,6 +129,7 @@ if (!books.length) throw new Error("no published books");
 
 const seen = new Set();
 const takenTitles = new Set();
+noteSharedStems(books.map(b => b.title));
 const pages = [];
 const warnings = [];
 
@@ -141,9 +163,17 @@ for (const b of books) {
     });
   }
 
-  blocks.push({ type: "payment-instructions", purpose: "publication", heading: "How to buy this book",
+  /* A book ordered on its own WhatsApp number must send its receipt to
+     that same number. Pointing the panel at the house number would have a
+     buyer order on one line and pay to another. */
+  const payBlock = { type: "payment-instructions", purpose: "publication", heading: "How to buy this book",
                 eyebrow: "Bank transfer",
-                intro: [`Open the panel below when you are ready to buy. Quote the product code ${b.code} so we know which book you have paid for.`] });
+                intro: [`Open the panel below when you are ready to buy. Quote the product code ${b.code} so we know which book you have paid for.`] };
+  if (b.whatsappInternational && b.whatsappDisplay) {
+    payBlock.whatsappInternational = b.whatsappInternational;
+    payBlock.whatsappDisplay = b.whatsappDisplay;
+  }
+  blocks.push(payBlock);
 
   blocks.push({ type: "cards", heading: "Keep looking", columns: "2", items: [
     { title: "All RCF Publications", url: "rcf-publications/", text: ["Every published title: school support books, study guides, grammar, spoken English and teacher lesson plan books."] },
