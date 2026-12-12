@@ -1865,20 +1865,21 @@ function RenderBlock($block) {
                 $pp = [string](P $b 'pages'); if ($pp) { $meta += (E ($pp + ' pages')) }
                 if ($meta.Count) { $html += '<p class="pcard__meta">' + ($meta -join ' &middot; ') + '</p>' }
                 # The description lives on the book's own page now, not on
-                # thirty-eight cards at once. Where there is no page to send
-                # the reader to, the card still carries the text rather than
-                # losing it.
+                # thirty-eight cards at once. On the shelf the card offers the
+                # link to it; on the book's own page the description follows in
+                # full, in paragraphs, so the card does not repeat it.
                 $d = [string](P $b 'description')
                 if ($d -and $bookPage) {
                     $html += '<p class="pcard__more"><a href="' + (E (Url $bookPage)) + '">Read about this book</a></p>'
                 }
-                elseif ($d) { $html += '<p class="pcard__text">' + (E $d) + '</p>' }
                 $cn = [string](P $b 'coverNote')
                 if ($cn) { $html += '<p class="pcard__covernote">' + (E $cn) + '</p>' }
                 # ---- see inside ----------------------------------------------
-                # Sample pages shown on the card, not hidden behind a click: a
-                # buyer should be able to see that there is something real
-                # inside without having to ask for it.
+                # Sample pages belong on the book's own page, which the shelf
+                # reaches through 'Read about this book'. On the shelf itself
+                # thirty cards each unrolling six thumbnails broke the grid and
+                # buried the covers and titles - the two things a visitor scans
+                # a shelf for - behind 210 extra image requests on one page.
                 #
                 # They are small pictures that link to the full-size page, so
                 # the thumbnails cost little, the images are lazy, and the
@@ -1896,9 +1897,9 @@ function RenderBlock($block) {
                 # @( ) again makes a one-element array holding the array, so
                 # the loop below ran once and rendered nothing.
                 $samples = AsList (P $b 'sample')
-                if ($samples.Count) {
+                if ($samples.Count -and -not $bookPage) {
                     $bt = [string](P $b 'title')
-                    $html += '<div class="psample"><p class="psample__label">Want to see inside?</p>'
+                    $html += '<div class="psample"><p class="psample__label">Look inside the book</p>'
                     $html += '<ul class="psample__pages">'
                     $sn = 0
                     foreach ($sp in $samples) {

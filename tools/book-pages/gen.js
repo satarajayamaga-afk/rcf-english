@@ -36,13 +36,22 @@ function fit(s, limit) {
 function metaTitle(title, taken) {
   const SUFFIX = " | RCF Publications";
   const LIMIT = 60;
+  /* Two books can share everything before the colon - 'Grade 6 English,
+     New Syllabus' names both the First Term workbook and its lesson plan
+     book. Taking the short form first and then dropping the suffix to break
+     the tie left the second page titled almost exactly like the first and
+     with no brand on it. So try the MOST specific form that fits before any
+     shorter one, and prefer a longer, self-explaining title over a vague one
+     that happens to carry the suffix. */
+  const noParen = title.replace(/\s*\([^)]*\)\s*$/, "").trim();
   const short = title.includes(":") ? title.split(":")[0].trim() : title;
-  const candidates = [
-    short + SUFFIX,
-    short,
-    fit(title, LIMIT),
-    fit(title.replace(/\s*\u2014.*$/, "").trim(), LIMIT)
-  ];
+  const bases = [...new Set([noParen, short, title])];
+  const candidates = [];
+  for (const b of bases) {
+    if ((b + SUFFIX).length <= LIMIT) candidates.push(b + SUFFIX);
+    if (b.length <= LIMIT) candidates.push(b);
+  }
+  candidates.push(fit(title, LIMIT));
   for (const c of candidates) {
     if (c.length <= LIMIT && c.length > 10 && !taken.has(c)) { taken.add(c); return c; }
   }
@@ -71,8 +80,15 @@ function paragraphs(desc) {
   /* The descriptions are one long paragraph. Break them for reading: a
      900-character block on a page of its own is as hard to read as it
      was on the card. */
-  const sentences = desc.replace(/\s+/g, " ").match(/[^.]+\./g);
-  if (!sentences || sentences.length < 4) return [desc];
+  /* Keep the tail. Eleven descriptions end without a full stop, and
+     matching only sentences threw that last fragment away without a word,
+     so the book page quietly showed less than the data held. */
+  const flat = desc.replace(/\s+/g, " ").trim();
+  const sentences = flat.match(/[^.]+\./g);
+  if (!sentences || sentences.length < 4) return [flat];
+  const matched = sentences.join("");
+  const tail = flat.slice(matched.length).trim();
+  if (tail) sentences.push(" " + tail);
   const out = [];
   let buf = "";
   for (const s of sentences) {
@@ -110,7 +126,10 @@ for (const b of books) {
     /* The card itself carries the cover, the price and the Buy button, so
        the page never restates them and they can never disagree. */
     { type: "publications-catalogue", bookIds: [b.id], heading: "The book" },
-    { type: "prose", heading: "About this book", body: paragraphs(b.description) }
+    /* The prose block reads "text", not "body". Written as "body" it built
+       without a warning and left every book page showing an "About this
+       book" heading with nothing under it. */
+    { type: "prose", heading: "About this book", text: paragraphs(b.description) }
   ];
 
   if (siblings.length) {
@@ -131,7 +150,12 @@ for (const b of books) {
     { title: "Free lesson plans and resources", url: "teacher-resources/", text: ["Free material for teachers, including five complete lessons from each Teacher's Lesson Plan Book."] }
   ] });
 
-  const heroBits = [b.audience ? `For ${b.audience.toLowerCase()}.` : "", b.pages ? `${b.pages} pages.` : "", b.price || ""].filter(Boolean);
+  /* Not .toLowerCase(): the audience strings carry proper nouns and
+     abbreviations - "G.C.E. Advanced Level", "A/L English Literature",
+     "Grade 6 English" - and folding the case turned them into "g.c.e.
+     advanced level" on every book page. A capital after "For" reads
+     perfectly well; a mangled abbreviation does not. */
+  const heroBits = [b.audience ? `For ${b.audience}.` : "", b.pages ? `${b.pages} pages.` : "", b.price || ""].filter(Boolean);
 
   pages.push({
     slug: `rcf-publications/${b.id}`,
