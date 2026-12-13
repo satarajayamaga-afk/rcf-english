@@ -16,8 +16,16 @@
 const KEY = "rcf-update-seen";
 const DELAY = 1400; // long enough that the page has settled and the reader has started
 
+// If the arrival popup has decided to appear on this visit, the corner card
+// stays away. announce.js is loaded before this file and says so on the html
+// element, so this is known before anything is shown. Two things asking for
+// attention at once is worse than either on its own, and the card will be
+// here on the reader's next visit.
+const popupComing = document.documentElement.dataset.announce === "1";
+
 const note = document.getElementById("update-note");
-if (note) {
+if (note && popupComing) note.remove();
+else if (note) {
   const id = note.dataset.updateId || "";
   const closeBtn = note.querySelector(".unote__close");
   const kicker = note.querySelector(".unote__kicker");

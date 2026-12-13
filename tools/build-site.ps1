@@ -325,6 +325,33 @@ foreach ($u in $updates) {
     if (-not $script:NewestUpdate -or $d -gt [string](P $script:NewestUpdate 'date')) { $script:NewestUpdate = $u }
 }
 
+# THE ARRIVAL POPUP. One announcement, rendered only while it is switched
+# on and inside its own date window, so it expires without anyone having to
+# remember it. It is deliberately the only popup on the site: see the note
+# at the top of data/announcement.json for what it costs in search ranking
+# and why everything else uses the corner card instead.
+$script:Announce = $null
+if ($script:Data.ContainsKey('announcement')) {
+    $annRec = P $script:Data['announcement'] 'announcement'
+    if ($annRec -and (P $annRec 'enabled' $false) -eq $true) {
+        $annToday = Get-Date -Format 'yyyy-MM-dd'
+        $annFrom = [string](P $annRec 'from')
+        $annUntil = [string](P $annRec 'until')
+        $annLive = $true
+        if ($annFrom -and $annToday -lt $annFrom) { $annLive = $false }
+        if ($annUntil -and $annToday -gt $annUntil) { $annLive = $false }
+        if (-not [string](P $annRec 'id')) {
+            [void]$script:Warnings.Add("announcement.json: the announcement has no id, so a visitor could be shown it again after dismissing it. It is not rendered.")
+            $annLive = $false
+        }
+        if (-not [string](P $annRec 'title')) {
+            [void]$script:Warnings.Add("announcement.json: the announcement has no title. It is not rendered.")
+            $annLive = $false
+        }
+        if ($annLive) { $script:Announce = $annRec }
+    }
+}
+
 $publishedCourseIds = @()
 foreach ($c in $courses) { if ((P $c 'published' $true) -eq $true) { $publishedCourseIds += [string](P $c 'id') } }
 
@@ -1985,7 +2012,12 @@ function RenderBlock($block) {
             # Paid resources from data/premium-products.json. Nothing is
             # invented: when the list is empty the section says so plainly
             # instead of showing pretend products.
-            # 'category' limits the list to student or teacher resources.
+            # 'category' limits the list to student or teacher resources. A
+            # product may give a list of categories rather than one string,
+            # because a collection can genuinely serve both audiences: a
+            # worksheet collection is bought by parents for a child and by
+            # teachers for a class, and it should be findable on either page
+            # without a second record to keep in step.
             # 'resourceType' limits it to one kind, such as Presentations, so
             # a page can hold a library of just those. Leave both out to show
             # every published resource.
@@ -1994,7 +2026,7 @@ function RenderBlock($block) {
             $items = @()
             foreach ($p in $premiumProducts) {
                 if ((P $p 'published' $true) -ne $true) { continue }
-                if ($wantCat -and ([string](P $p 'category') -ne $wantCat)) { continue }
+                if ($wantCat -and ((AsList (P $p 'category')) -notcontains $wantCat)) { continue }
                 if ($wantKind -and ([string](P $p 'resourceType') -ne $wantKind)) { continue }
                 $items += $p
             }
@@ -5155,8 +5187,13 @@ function BuildPage($page) {
         if ([string](P $b 'type') -eq 'activities' -and (AsList (P $b 'ids')).Count -eq 0) { continue }
         if (-not $modules.Contains($need)) { [void]$modules.Add($need) }
     }
-    # The update notice appears on every indexed page, so its module is not
-    # tied to a block type.
+    # The arrival popup, and then the update notice. Both appear on every
+    # indexed page, so neither module is tied to a block type. The popup's
+    # module is added first, and so runs first, which is how it is able to
+    # keep the corner card away on a visit where it has appeared.
+    if ($script:Announce -and (P $page 'noindex') -ne $true) {
+        if (-not $modules.Contains('announce')) { [void]$modules.Add('announce') }
+    }
     if ($script:NewestUpdate -and (P $page 'noindex') -ne $true) {
         if (-not $modules.Contains('update-note')) { [void]$modules.Add('update-note') }
     }
@@ -5176,6 +5213,28 @@ function BuildPage($page) {
     $html += Header $slug + "`n"
     $html += '<main id="main" tabindex="-1">' + "`n" + $body + "`n</main>`n"
     $html += Footer + "`n"
+    # The arrival popup. Like the corner card it ships hidden and the script
+    # reveals it, so a visitor without JavaScript is never shown something
+    # over the page that they cannot dismiss. A real <dialog> is used rather
+    # than a div made to look like one: a dialog with no "open" attribute is
+    # hidden by the browser itself, and opening it gives Escape, the backdrop
+    # and the focus handling without a line of script for any of them.
+    if ($script:Announce -and (P $page 'noindex') -ne $true) {
+        $an = $script:Announce
+        $anUrl = [string](P $an 'url')
+        $html += '<dialog id="announce" class="announce" data-announce-id="' + (E ([string](P $an 'id'))) + '" aria-labelledby="announce-title">'
+        $html += '<div class="announce__box">'
+        $anKicker = [string](P $an 'kicker')
+        if ($anKicker) { $html += '<p class="announce__kicker">' + (E $anKicker) + '</p>' }
+        $html += '<h2 class="announce__title" id="announce-title">' + (E ([string](P $an 'title'))) + '</h2>'
+        foreach ($line in (AsList (P $an 'text'))) {
+            if ([string]$line) { $html += '<p class="announce__text">' + (Inline ([string]$line)) + '</p>' }
+        }
+        $html += '<p class="announce__actions">'
+        if ($anUrl) { $html += '<a class="btn btn--sm announce__go" href="' + (E (Url $anUrl)) + '">' + (E ([string](P $an 'linkLabel' 'Have a look'))) + '</a>' }
+        $html += '<button class="announce__close" type="button">No thanks</button>'
+        $html += '</p></div></dialog>' + "`n"
+    }
     # The update notice. It ships hidden and the script reveals it once, so a
     # visitor without JavaScript is never shown a card they cannot dismiss.
     if ($script:NewestUpdate -and (P $page 'noindex') -ne $true) {

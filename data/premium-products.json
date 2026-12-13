@@ -19,10 +19,19 @@
     "---------------------------------------------------------------------",
     "THE TWO CATEGORIES",
     "---------------------------------------------------------------------",
-    "Every product must set \"category\" to exactly one of:",
+    "Every product must set \"category\" to one or both of:",
     "",
     "  student   Shown on Premium Resources > Student Resources",
     "  teacher   Shown on Premium Resources > English Teacher Resources",
+    "",
+    "A collection that genuinely serves both - a worksheet pack bought by a",
+    "parent for one child and by a teacher for a class - may give a list",
+    "instead of a single value, and is then listed on both pages:",
+    "",
+    "      \"category\": [\"student\", \"teacher\"]",
+    "",
+    "Use a list only where it is true. One record is listed twice; there is",
+    "never a second record to keep in step.",
     "",
     "A product with any other value, or none, appears on neither page.",
     "",
@@ -32,7 +41,7 @@
     "    {",
     "      \"id\": \"a-short-unique-name\",",
     "      \"code\": \"STU-001\",",
-    "      \"category\": \"student\",",
+    "      \"category\": \"student\",                 (or [\"student\",\"teacher\"])",
     "      \"title\": \"The name of the pack\",",
     "      \"grade\": \"Grades 6-9\",",
     "      \"skill\": \"Grammar\",",
@@ -58,7 +67,7 @@
     "code          A product code such as STU-001 or TCH-001. It is printed",
     "              on the card and carried into the WhatsApp payment message,",
     "              so you can tell exactly what a buyer has paid for.",
-    "category      student | teacher   (see above)",
+    "category      student | teacher, or a list of both   (see above)",
     "title         The product name.",
     "grade         Primary | Grades 6-9 | G.C.E. O/L | G.C.E. A/L |",
     "              General English. Used by the grade filter.",
@@ -70,8 +79,6 @@
     "              | Presentations | Teacher Resources. Used by the type filter.",
     "              Presentations are listed on their own page as well; see",
     "              Task 8a in HOW-TO-UPDATE.md.",
-    "              | Classroom Activities | Assessment Resources |",
-    "              Teacher Resources. Used by the type filter.",
     "purpose       Teacher resources only. Teaching | Practice | Assessment",
     "              | Remedial Support | Revision | Teacher Development.",
     "competency    Optional. A competency level such as '6.1' if the pack",
@@ -99,7 +106,10 @@
     {
       "id": "grammar-worksheets-grade-3",
       "code": "STU-001",
-      "category": "student",
+      "category": [
+        "student",
+        "teacher"
+      ],
       "title": "Grade 3 English Grammar Worksheet Collection",
       "grade": "Primary",
       "skill": "Grammar",
@@ -115,12 +125,16 @@
       "image": "assets/img/premium/grammar-worksheets-grade-3.svg",
       "imageAlt": "Front cover of the Grade 3 English Grammar Worksheet Collection by R.C. Fernando",
       "source": "RCF English",
-      "published": true
+      "published": true,
+      "purpose": "Practice"
     },
     {
       "id": "grammar-worksheets-grade-4",
       "code": "STU-002",
-      "category": "student",
+      "category": [
+        "student",
+        "teacher"
+      ],
       "title": "Grade 4 English Grammar Worksheet Collection",
       "grade": "Primary",
       "skill": "Grammar",
@@ -136,12 +150,16 @@
       "image": "assets/img/premium/grammar-worksheets-grade-4.svg",
       "imageAlt": "Front cover of the Grade 4 English Grammar Worksheet Collection by R.C. Fernando",
       "source": "RCF English",
-      "published": true
+      "published": true,
+      "purpose": "Practice"
     },
     {
       "id": "grammar-worksheets-grade-5",
       "code": "STU-003",
-      "category": "student",
+      "category": [
+        "student",
+        "teacher"
+      ],
       "title": "Grade 5 English Grammar Worksheet Collection",
       "grade": "Primary",
       "skill": "Grammar",
@@ -157,12 +175,16 @@
       "image": "assets/img/premium/grammar-worksheets-grade-5.svg",
       "imageAlt": "Front cover of the Grade 5 English Grammar Worksheet Collection by R.C. Fernando",
       "source": "RCF English",
-      "published": true
+      "published": true,
+      "purpose": "Practice"
     },
     {
       "id": "grammar-worksheets-grade-6",
       "code": "STU-004",
-      "category": "student",
+      "category": [
+        "student",
+        "teacher"
+      ],
       "title": "Grade 6 English Grammar Worksheet Collection",
       "grade": "Grades 6-9",
       "skill": "Grammar",
@@ -178,12 +200,16 @@
       "image": "assets/img/premium/grammar-worksheets-grade-6.svg",
       "imageAlt": "Front cover of the Grade 6 English Grammar Worksheet Collection by R.C. Fernando",
       "source": "RCF English",
-      "published": true
+      "published": true,
+      "purpose": "Practice"
     },
     {
       "id": "grammar-worksheets-grade-7",
       "code": "STU-005",
-      "category": "student",
+      "category": [
+        "student",
+        "teacher"
+      ],
       "title": "Grade 7 English Grammar Worksheet Collection",
       "grade": "Grades 6-9",
       "skill": "Grammar",
@@ -199,12 +225,16 @@
       "image": "assets/img/premium/grammar-worksheets-grade-7.svg",
       "imageAlt": "Front cover of the Grade 7 English Grammar Worksheet Collection by R.C. Fernando",
       "source": "RCF English",
-      "published": true
+      "published": true,
+      "purpose": "Practice"
     },
     {
       "id": "grammar-worksheets-grade-8",
       "code": "STU-006",
-      "category": "student",
+      "category": [
+        "student",
+        "teacher"
+      ],
       "title": "Grade 8 English Grammar Worksheet Collection",
       "grade": "Grades 6-9",
       "skill": "Grammar",
@@ -220,12 +250,16 @@
       "image": "assets/img/premium/grammar-worksheets-grade-8.svg",
       "imageAlt": "Front cover of the Grade 8 English Grammar Worksheet Collection by R.C. Fernando",
       "source": "RCF English",
-      "published": true
+      "published": true,
+      "purpose": "Practice"
     },
     {
       "id": "grammar-worksheets-grade-9",
       "code": "STU-007",
-      "category": "student",
+      "category": [
+        "student",
+        "teacher"
+      ],
       "title": "Grade 9 English Grammar Worksheet Collection",
       "grade": "Grades 6-9",
       "skill": "Grammar",
@@ -241,12 +275,16 @@
       "image": "assets/img/premium/grammar-worksheets-grade-9.svg",
       "imageAlt": "Front cover of the Grade 9 English Grammar Worksheet Collection by R.C. Fernando",
       "source": "RCF English",
-      "published": true
+      "published": true,
+      "purpose": "Practice"
     },
     {
       "id": "grammar-worksheets-grade-10",
       "code": "STU-008",
-      "category": "student",
+      "category": [
+        "student",
+        "teacher"
+      ],
       "title": "Grade 10 English Grammar Worksheet Collection",
       "grade": "G.C.E. O/L",
       "skill": "Grammar",
@@ -262,12 +300,16 @@
       "image": "assets/img/premium/grammar-worksheets-grade-10.svg",
       "imageAlt": "Front cover of the Grade 10 English Grammar Worksheet Collection by R.C. Fernando",
       "source": "RCF English",
-      "published": true
+      "published": true,
+      "purpose": "Practice"
     },
     {
       "id": "grammar-worksheets-grade-11",
       "code": "STU-009",
-      "category": "student",
+      "category": [
+        "student",
+        "teacher"
+      ],
       "title": "Grade 11 English Grammar Worksheet Collection",
       "grade": "G.C.E. O/L",
       "skill": "Grammar",
@@ -283,12 +325,16 @@
       "image": "assets/img/premium/grammar-worksheets-grade-11.svg",
       "imageAlt": "Front cover of the Grade 11 English Grammar Worksheet Collection by R.C. Fernando",
       "source": "RCF English",
-      "published": true
+      "published": true,
+      "purpose": "Practice"
     },
     {
       "id": "grammar-worksheets-grade-12",
       "code": "STU-010",
-      "category": "student",
+      "category": [
+        "student",
+        "teacher"
+      ],
       "title": "Grade 12 English Grammar Worksheet Collection",
       "grade": "G.C.E. A/L",
       "skill": "Grammar",
@@ -304,12 +350,16 @@
       "image": "assets/img/premium/grammar-worksheets-grade-12.svg",
       "imageAlt": "Front cover of the Grade 12 English Grammar Worksheet Collection by R.C. Fernando",
       "source": "RCF English",
-      "published": true
+      "published": true,
+      "purpose": "Practice"
     },
     {
       "id": "grammar-worksheets-grade-13",
       "code": "STU-011",
-      "category": "student",
+      "category": [
+        "student",
+        "teacher"
+      ],
       "title": "Grade 13 English Grammar Worksheet Collection",
       "grade": "G.C.E. A/L",
       "skill": "Grammar",
@@ -325,7 +375,8 @@
       "image": "assets/img/premium/grammar-worksheets-grade-13.svg",
       "imageAlt": "Front cover of the Grade 13 English Grammar Worksheet Collection by R.C. Fernando",
       "source": "RCF English",
-      "published": true
+      "published": true,
+      "purpose": "Practice"
     }
   ]
 }
