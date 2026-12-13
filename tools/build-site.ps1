@@ -2044,6 +2044,30 @@ function RenderBlock($block) {
                     $label = [string](P $p 'buttonLabel' 'View details')
                     $html += '<p class="pcard__go"><a class="btn btn--sm btn--accent" href="' + (E (Url $u)) + '">' + (E $label) + '<span class="visually-hidden">, ' + (E ([string](P $p 'title'))) + '</span></a></p>'
                 }
+                # A buy button, written the same way as a book's: the message
+                # names the resource, its product code and its price, so a
+                # buyer never has to explain what they want and a payment can
+                # be matched to one product. Shown only where a real price is
+                # published - a resource whose price still reads 'contact us'
+                # cannot be offered for sale, and keeps the panel below
+                # instead. A resource may carry its own WhatsApp number, both
+                # halves together or not at all.
+                $pPrice = [string](P $p 'price')
+                if ($pPrice -match '\d') {
+                    $pWaNum  = [string](P $p 'whatsappInternational')
+                    $pWaShow = [string](P $p 'whatsappDisplay')
+                    if (-not ($pWaNum -and $pWaShow)) {
+                        if ($pWaNum -or $pWaShow) {
+                            [void]$script:Warnings.Add("premium-products.json: '" + [string](P $p 'id') + "' sets only one of whatsappInternational / whatsappDisplay. Both are needed, so the site number is used.")
+                        }
+                        $pWaNum  = [string]$script:Config.whatsappInternational
+                        $pWaShow = [string]$script:Config.whatsappDisplay
+                    }
+                    $pMsg = 'Hello, I would like to purchase the ' + [string](P $p 'title')
+                    if ($code) { $pMsg += ' (' + $code + ')' }
+                    $pMsg += '. ' + $pPrice + '. Please send me the payment instructions.'
+                    $html += '<p class="pcard__go"><a class="btn btn--sm btn--whatsapp" href="' + (E ('https://wa.me/' + $pWaNum + '?text=' + [uri]::EscapeDataString($pMsg))) + '" target="_blank" rel="noopener noreferrer">Buy on WhatsApp ' + (E $pWaShow) + '<span class="visually-hidden">, ' + (E ([string](P $p 'title'))) + ', opens in a new tab</span></a></p>'
+                }
                 $html += '</li>'
             }
             return $html + '</ul></div></section>'
