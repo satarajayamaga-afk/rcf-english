@@ -1821,7 +1821,13 @@ function RenderBlock($block) {
             # beside something of its own - sample lessons from it, say -
             # rather than showing a whole shelf. The order given is the order
             # shown, so the page controls it, not the order of the data file.
-            $wantIds = @(AsList (P $block 'bookIds') | ForEach-Object { [string]$_ } | Where-Object { $_ })
+            # Same trap as the premium block's 'ids': piping AsList into
+            # ForEach-Object hands over the whole inner array as one item, so
+            # a bookIds list of two or more would quietly match no book at
+            # all. Every use today names a single book, which is why it has
+            # never shown.
+            $wantIds = @()
+            foreach ($bid in (AsList (P $block 'bookIds'))) { if ([string]$bid) { $wantIds += [string]$bid } }
             $books = @()
             foreach ($b in $publicationBooks) {
                 if ((P $b 'published' $true) -ne $true) { continue }
@@ -2023,11 +2029,24 @@ function RenderBlock($block) {
             # every published resource.
             $wantCat = [string](P $block 'category')
             $wantKind = [string](P $block 'resourceType')
+            # 'ids' names particular products, which is how a collection's own
+            # page shows its own card and nothing else.
+            # foreach, not a pipeline: AsList returns its array wrapped so that
+            # PowerShell does not unroll it, and piping that into ForEach-Object
+            # hands over the whole inner array as one item. A single id came
+            # through fine and three did not, which is the kind of fault that
+            # only shows up once there is more than one of something.
+            $wantIds = @()
+            foreach ($wid in (AsList (P $block 'ids'))) { $wantIds += [string]$wid }
             $items = @()
             foreach ($p in $premiumProducts) {
                 if ((P $p 'published' $true) -ne $true) { continue }
-                if ($wantCat -and ((AsList (P $p 'category')) -notcontains $wantCat)) { continue }
-                if ($wantKind -and ([string](P $p 'resourceType') -ne $wantKind)) { continue }
+                if ($wantIds.Count) {
+                    if ($wantIds -notcontains [string](P $p 'id')) { continue }
+                } else {
+                    if ($wantCat -and ((AsList (P $p 'category')) -notcontains $wantCat)) { continue }
+                    if ($wantKind -and ([string](P $p 'resourceType') -ne $wantKind)) { continue }
+                }
                 $items += $p
             }
 
@@ -2042,14 +2061,32 @@ function RenderBlock($block) {
             $html += '<ul class="pcards">'
             foreach ($p in $items) {
                 $badge = [string](P $p 'badge')
-                $html += '<li class="pcard">'
+                $prodId = [string](P $p 'id')
+                # A collection has a page of its own. On the shelf the cover
+                # and the title link to it and the description is not printed:
+                # nineteen descriptions one after another is a wall of text to
+                # scroll past, which is why books lost theirs too. On the
+                # collection's own page there is nothing to link to, and the
+                # prose block below the card carries the description instead.
+                $detailPage = ''
+                if ($prodId) {
+                    $cand = 'premium-resources/' + $prodId
+                    if ($script:PageSlug -ne $cand) { $detailPage = $cand + '/' }
+                }
+                $html += '<li class="pcard" id="pack-' + (E $prodId) + '">'
                 $img = [string](P $p 'image')
                 if ($img) {
-                    $html += '<div class="pcard__cover"><img src="' + (E (Url $img)) + '" alt="' + (E ([string](P $p 'imageAlt'))) + '" loading="lazy" decoding="async"></div>'
+                    $cover = '<img src="' + (E (Url $img)) + '" alt="' + (E ([string](P $p 'imageAlt'))) + '" loading="lazy" decoding="async">'
+                    if ($detailPage) { $cover = '<a class="pcard__coverlink" href="' + (E (Url $detailPage)) + '" tabindex="-1" aria-hidden="true">' + $cover + '</a>' }
+                    $html += '<div class="pcard__cover">' + $cover + '</div>'
                 }
                 $html += '<div class="pcard__body">'
                 if ($badge) { $html += '<p class="pcard__badge">' + (E $badge) + '</p>' }
-                $html += '<h3 class="pcard__title">' + (E ([string](P $p 'title'))) + '</h3>'
+                if ($detailPage) {
+                    $html += '<h3 class="pcard__title"><a href="' + (E (Url $detailPage)) + '">' + (E ([string](P $p 'title'))) + '</a></h3>'
+                } else {
+                    $html += '<h3 class="pcard__title">' + (E ([string](P $p 'title'))) + '</h3>'
+                }
                 # Grade, skill and type are the things a buyer scans for.
                 $tags = @()
                 foreach ($f in @('grade','skill','resourceType','purpose')) {
@@ -2064,7 +2101,26 @@ function RenderBlock($block) {
                 # The product code is what identifies a purchase in WhatsApp.
                 $code = [string](P $p 'code')
                 if ($code) { $html += '<p class="pcard__code">Product code: <strong>' + (E $code) + '</strong></p>' }
-                $desc = [string](P $p 'description'); if ($desc) { $html += '<p class="pcard__text">' + (E $desc) + '</p>' }
+                if ($detailPage) {
+                    $html += '<p class="pcard__more"><a href="' + (E (Url $detailPage)) + '">Read about this collection</a></p>'
+                } else {
+                    $psamples = AsList (P $p 'sample')
+                    if ($psamples.Count) {
+                        $pt = [string](P $p 'title')
+                        $html += '<div class="psample"><p class="psample__label">Look inside this collection</p>'
+                        $html += '<ul class="psample__pages">'
+                        $k = 0
+                        foreach ($s in $psamples) {
+                            $k++
+                            $full = [string](P $s 'full'); $thumb = [string](P $s 'thumb')
+                            if (-not $full -or -not $thumb) { continue }
+                            $html += '<li><a class="psample__link" href="' + (E (Url $full)) + '" target="_blank" rel="noopener noreferrer">'
+                            $html += '<img class="psample__page" src="' + (E (Url $thumb)) + '" alt="' + (E ($pt + ', sample page ' + $k)) + '" loading="lazy" decoding="async">'
+                            $html += '</a></li>'
+                        }
+                        $html += '</ul></div>'
+                    }
+                }
                 $src = [string](P $p 'source'); if ($src) { $html += '<p class="pcard__source">Sold by ' + (E $src) + '</p>' }
                 if ((P $p 'affiliate') -eq $true) {
                     $html += '<p class="pcard__note">RCF English may earn a commission on this product.</p>'
@@ -3286,6 +3342,7 @@ function StaticList($source, $fixed, $limit = 0) {
 # that uses the block (see the module list in BuildPage).
 $script:BlockScripts = @{
     'publications-catalogue' = 'sample'
+    'premium-products'       = 'sample'
     'tip'          = 'tip'
     'rebus'        = 'rebus'
     'partnerGo'    = 'go'
