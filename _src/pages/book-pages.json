@@ -9,6 +9,76 @@
   ],
   "pages": [
     {
+      "slug": "rcf-publications/phonics-sri-lankan",
+      "title": "My Sri Lankan Phonics Book: Fun Sounds & Reading",
+      "metaTitle": "My Sri Lankan Phonics Book: Fun Sounds & Reading",
+      "description": "Many children here learn the names of the letters — ay, bee, see — and still cannot read a simple word, because reading is built on the sounds, not the names.",
+      "tags": [
+        "Early reading and phonics",
+        "RCF Publications",
+        "R. C. Fernando"
+      ],
+      "hero": {
+        "text": "For Preschool and Grade 1 children aged 4 to 6, their parents and teachers.",
+        "buttons": [
+          {
+            "label": "All publications",
+            "url": "rcf-publications/",
+            "style": "btn--ghost-light"
+          }
+        ]
+      },
+      "blocks": [
+        {
+          "type": "publications-catalogue",
+          "bookIds": [
+            "phonics-sri-lankan"
+          ],
+          "heading": "The book"
+        },
+        {
+          "type": "prose",
+          "heading": "About this book",
+          "text": [
+            "Many children here learn the names of the letters — ay, bee, see — and still cannot read a simple word, because reading is built on the sounds, not the names. This book teaches the sounds. It works through 58 of them in order, from s, a, t, p, i, n to ch, sh, th, the long vowel pairs and the split spellings a_e and i_e, with a sound chart at the front that a child colours in as each one is learned.",
+            "Every sound has a page of its own: a rhyme and an action to fix it in the memory, a letter to trace from a red starting dot, words and pictures to listen for it in, and lines to write it on. The children blend the sounds into words — s-a-t becomes sat — and go on to read real sentences and the short stories in Read and Shine, each with a few questions to talk about afterwards.",
+            "The Say it right pages take the mix-ups our children actually make — v and w, f and p, z and s, sh and s, th and t — and work on each one with minimal pairs such as vet and wet, vest and west, van and wall. The pictures are the ones a Sri Lankan child knows: the king coconut, the jak fruit, the red bus, the school.",
+            "Every How to say it box is written in English and Sinhala, and the parent guide at the front is in Sinhala too, so a parent whose own English is shaky can still teach at home. About fifteen to twenty minutes a day is enough."
+          ]
+        },
+        {
+          "type": "payment-instructions",
+          "purpose": "publication",
+          "heading": "How to buy this book",
+          "eyebrow": "Bank transfer",
+          "intro": [
+            "Open the panel below when you are ready to buy. Quote the product code PUB-001 so we know which book you have paid for."
+          ]
+        },
+        {
+          "type": "cards",
+          "heading": "Keep looking",
+          "columns": "2",
+          "items": [
+            {
+              "title": "All RCF Publications",
+              "url": "rcf-publications/",
+              "text": [
+                "Every published title: school support books, study guides, grammar, spoken English and teacher lesson plan books."
+              ]
+            },
+            {
+              "title": "Free lesson plans and resources",
+              "url": "teacher-resources/",
+              "text": [
+                "Free material for teachers, including five complete lessons from each Teacher's Lesson Plan Book."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "slug": "rcf-publications/grade-6-new-syllabus-term-1",
       "title": "Grade 6 English, New Syllabus: First Term (Modules 1, 2 and 3)",
       "metaTitle": "Grade 6 English, New Syllabus: First Term | RCF Publications",

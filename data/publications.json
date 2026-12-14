@@ -66,6 +66,53 @@
   ],
   "books": [
     {
+      "id": "phonics-sri-lankan",
+      "code": "PUB-001",
+      "title": "My Sri Lankan Phonics Book: Fun Sounds & Reading",
+      "author": "R. C. Fernando",
+      "audience": "Preschool and Grade 1 children aged 4 to 6, their parents and teachers",
+      "category": "Early reading and phonics",
+      "description": "Many children here learn the names of the letters — ay, bee, see — and still cannot read a simple word, because reading is built on the sounds, not the names. This book teaches the sounds. It works through 58 of them in order, from s, a, t, p, i, n to ch, sh, th, the long vowel pairs and the split spellings a_e and i_e, with a sound chart at the front that a child colours in as each one is learned. Every sound has a page of its own: a rhyme and an action to fix it in the memory, a letter to trace from a red starting dot, words and pictures to listen for it in, and lines to write it on. The children blend the sounds into words — s-a-t becomes sat — and go on to read real sentences and the short stories in Read and Shine, each with a few questions to talk about afterwards. The Say it right pages take the mix-ups our children actually make — v and w, f and p, z and s, sh and s, th and t — and work on each one with minimal pairs such as vet and wet, vest and west, van and wall. The pictures are the ones a Sri Lankan child knows: the king coconut, the jak fruit, the red bus, the school. Every How to say it box is written in English and Sinhala, and the parent guide at the front is in Sinhala too, so a parent whose own English is shaky can still teach at home. About fifteen to twenty minutes a day is enough.",
+      "format": "PDF eBook",
+      "availability": "available",
+      "channel": "pdf",
+      "price": "",
+      "amazonUrl": "",
+      "badge": "New",
+      "url": "",
+      "buttonLabel": "",
+      "image": "assets/img/publications/phonics-sri-lankan.jpg",
+      "imageAlt": "Front cover of My Sri Lankan Phonics Book, Fun Sounds & Reading, by R.C. Fernando",
+      "published": true,
+      "sample": [
+        {
+          "thumb": "assets/img/samples/sample-phonics-t-1.jpg",
+          "full": "assets/img/samples/sample-phonics-1.jpg"
+        },
+        {
+          "thumb": "assets/img/samples/sample-phonics-t-2.jpg",
+          "full": "assets/img/samples/sample-phonics-2.jpg"
+        },
+        {
+          "thumb": "assets/img/samples/sample-phonics-t-3.jpg",
+          "full": "assets/img/samples/sample-phonics-3.jpg"
+        },
+        {
+          "thumb": "assets/img/samples/sample-phonics-t-4.jpg",
+          "full": "assets/img/samples/sample-phonics-4.jpg"
+        },
+        {
+          "thumb": "assets/img/samples/sample-phonics-t-5.jpg",
+          "full": "assets/img/samples/sample-phonics-5.jpg"
+        },
+        {
+          "thumb": "assets/img/samples/sample-phonics-t-6.jpg",
+          "full": "assets/img/samples/sample-phonics-6.jpg"
+        }
+      ],
+      "pages": ""
+    },
+    {
       "id": "grade-6-english-made-easy",
       "code": "PUB-101",
       "title": "English Made Easy: Grade 6",
