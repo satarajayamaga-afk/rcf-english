@@ -869,14 +869,20 @@ function RenderBlock($block) {
                     $note = ''
                     if ($isExt) {
                         $e = ' target="_blank" rel="noopener" class="ext"'
-                        $note = '<span class="visually-hidden">' + (PubExtNote) + '</span>'
+                        # The bookshop has wording of its own. Any other
+                        # outside address gets a plain note, so a screen
+                        # reader still says the link leaves this site.
+                        $extNote = ' (external website, opens in a new tab)'
+                        if (IsPub $target) { $extNote = PubExtNote }
+                        $note = '<span class="visually-hidden">' + $extNote + '</span>'
                     }
                     $html += '<h3><a href="' + (E (Url $target)) + '"' + $e + '>' + $title + $note + '</a></h3>'
                 }
                 else { $html += '<h3>' + $title + '</h3>' }
                 $html += Paragraphs (P $item 'text')
                 $html += Bullets (P $item 'bullets')
-                if ($isExt -or (IsPub $target)) { $html += '<p class="mb-0">' + (PubBadge) + '</p>' }
+                if (IsPub $target) { $html += '<p class="mb-0">' + (PubBadge) + '</p>' }
+                elseif ($isExt) { $html += '<p class="mb-0"><span class="badge-ext">' + (E (P $item 'more' 'Opens in a new tab')) + '</span></p>' }
                 elseif ($target) { $html += '<span class="card__more" aria-hidden="true">' + (E (P $item 'more' 'Open')) + '</span>' }
                 $html += '</div>'
             }

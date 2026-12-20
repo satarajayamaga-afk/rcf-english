@@ -656,8 +656,8 @@
     {
       "slug": "about/online-communities",
       "title": "Our Online Communities",
-      "description": "How Rohana Fernando built Facebook groups for English learning and teaching, and later exclusive Telegram and WhatsApp resource groups for English teachers.",
-      "keywords": "Facebook groups, Telegram, WhatsApp, English teachers, professional community",
+      "description": "The Facebook pages and groups, and the WhatsApp and Telegram groups, run by Rohana Fernando for English teachers of Sri Lanka, and how to join each one.",
+      "keywords": "English Teachers of Sri Lanka, English Test Papers, RCF Online Academy, RCF Ebook Publications, Graduate English Teachers Academy, Science with Sonali Teacher, Facebook groups for English teachers, Telegram, WhatsApp",
       "kicker": "About Us",
       "kind": "page",
       "schema": "Article",
@@ -689,18 +689,24 @@
           "type": "cards",
           "heading": "How the communities work",
           "variant": "tint",
-          "columns": "3",
+          "columns": "2",
           "items": [
             {
               "title": "Facebook groups",
               "text": [
-                "Open communities for English learning and teaching, where materials, guidance and questions are shared between teachers and learners."
+                "Two private groups for English teachers: **English Teachers of Sri Lanka** and **English Test Papers**. Membership is checked, so that teachers are answered by teachers."
+              ]
+            },
+            {
+              "title": "Facebook pages",
+              "text": [
+                "Four pages anyone may follow: **RCF Online Academy**, **Graduate English Teachers Academy**, **RCF Ebook Publications** and **Science with Sonali Teacher**."
               ]
             },
             {
               "title": "Telegram and WhatsApp groups",
               "text": [
-                "Exclusive resource groups for English teachers, for materials and timely professional guidance on teaching, lesson preparation and assessment."
+                "**PTD with Rohana** on WhatsApp and the **English Teachers Group** on Telegram, with Literature groups beside them: private, joined by an admin's approval after a profile is checked."
               ]
             },
             {
@@ -710,6 +716,92 @@
               ],
               "url": "teacher-resources/",
               "more": "Teacher resources"
+            }
+          ]
+        },
+        {
+          "type": "cards",
+          "heading": "Our Facebook groups for English teachers",
+          "eyebrow": "Private groups",
+          "level": "h2",
+          "variant": "tint",
+          "columns": "2",
+          "intro": [
+            "Both groups are private. Anyone may open the group on Facebook and ask to join, but a request is accepted only from a genuine English teacher of Sri Lanka, whose profile shows a full name and the member's own photograph, and who has answered the membership questions correctly.",
+            "The questions are not a formality. They are how a teaching community is kept to teachers, so that a question asked in the group is answered by somebody who teaches."
+          ],
+          "items": [
+            {
+              "title": "English Teachers of Sri Lanka",
+              "more": "Open the group on Facebook",
+              "text": [
+                "The main professional group: materials, guidance and questions about teaching English, from the primary grades through to Advanced Level.",
+                "An exclusive group for English teachers of Sri Lanka."
+              ],
+              "bullets": [
+                "Your profile must show your full name",
+                "Your profile must show your own photograph",
+                "The membership questions must be answered correctly"
+              ],
+              "url": "https://www.facebook.com/groups/150105518812032"
+            },
+            {
+              "title": "English Test Papers",
+              "more": "Open the group on Facebook",
+              "text": [
+                "A group for test papers: term tests, provincial and zonal papers, model papers, marking schemes and answers.",
+                "Much of what is shared there is kept permanently in the [past paper library](past-papers/) on this website, where it can be found again."
+              ],
+              "bullets": [
+                "The same membership rules apply",
+                "Full profile name and your own photograph",
+                "Membership questions answered correctly"
+              ],
+              "url": "https://www.facebook.com/groups/146671549394705"
+            }
+          ]
+        },
+        {
+          "type": "cards",
+          "heading": "Our Facebook pages",
+          "eyebrow": "Open to everyone",
+          "level": "h2",
+          "columns": "2",
+          "intro": [
+            "A page needs no membership. Anyone may follow these, teacher or not, and nothing is asked before you read them."
+          ],
+          "items": [
+            {
+              "title": "RCF Online Academy",
+              "url": "https://www.facebook.com/profile.php?id=61557409967608",
+              "more": "Open the page on Facebook",
+              "text": [
+                "The main page. It is written above all for English teachers - resources, notices, examination news and what is newly published on this website - but as a page it is open to anybody, with nothing to join and no questions asked."
+              ]
+            },
+            {
+              "title": "Graduate English Teachers Academy",
+              "url": "https://www.facebook.com/profile.php?id=61564576332272",
+              "more": "Open the page on Facebook",
+              "text": [
+                "For graduate English teachers and those working towards a degree: professional development, qualifications and the teaching of English as a subject."
+              ]
+            },
+            {
+              "title": "RCF Ebook Publications",
+              "url": "https://www.facebook.com/profile.php?id=61593182575028",
+              "more": "Open the page on Facebook",
+              "text": [
+                "New titles, sample pages and prices: lesson plan books, support books, study guides and worksheet collections. The books themselves are listed on this website under [RCF Publications](rcf-publications/)."
+              ]
+            },
+            {
+              "title": "Science with Sonali Teacher",
+              "url": "https://www.facebook.com/profile.php?id=61597448016691",
+              "more": "Open the page on Facebook",
+              "text": [
+                "Sonali Fernando's page for Science, in English and Sinhala medium, alongside her [Grade 6 Science support books](rcf-publications/grade-6-science-term-1-english/) for the new syllabus."
+              ]
             }
           ]
         },
@@ -730,35 +822,45 @@
           "variant": "tint",
           "columns": "2",
           "intro": [
-            "Both groups are run personally by Rohana Fernando. Questions from English teachers are answered promptly, and requested resources are shared promptly - the point of the groups is that a teacher who needs something for tomorrow's lesson can ask for it today."
+            "The WhatsApp and Telegram groups are private, and no invite link is published. The link is sent to a teacher only after an admin has checked the profile, which is the whole point of it - so the way in is to ask an admin.",
+            "Both groups are run personally by Rohana Fernando. Questions from English teachers are answered promptly, and requested resources are shared promptly: the point of the groups is that a teacher who needs something for tomorrow's lesson can ask for it today."
           ],
           "items": [
             {
-              "title": "WhatsApp group",
-              "more": "Currently full",
+              "title": "WhatsApp: PTD with Rohana",
+              "more": "Private, by approval",
               "text": [
-                "**The WhatsApp group is full at present.** WhatsApp limits how many members a group may hold, so places open only when someone leaves.",
-                "To ask for a place, send a WhatsApp message to **070 439 5240** saying that you teach English, and where. You will be added when a place becomes free."
+                "A private WhatsApp group for English teachers. An admin approves each member after checking the profile.",
+                "Ask **R. C. Fernando** on WhatsApp at **070 439 5240**, or ask **Mr. Chandana Namal**, who is also an admin. Say that you teach English, and where."
               ],
               "bullets": [
-                "Send a WhatsApp message to 070 439 5240",
-                "Say that you teach English, and where",
-                "Places open as members leave"
+                "WhatsApp 070 439 5240 (R. C. Fernando)",
+                "or ask Mr. Chandana Namal, admin",
+                "Say that you teach English, and where"
               ]
             },
             {
-              "title": "Telegram group",
-              "more": "Open to English teachers",
+              "title": "Telegram: English Teachers Group",
+              "more": "Private, by approval",
               "text": [
-                "Telegram has no practical limit on group size, so this is the group to ask for if the WhatsApp one is full.",
-                "To request membership, contact **Miss Sankapali** or **Miss Dinu Samadhi** through Messenger."
+                "A private Telegram group for English teachers. Telegram has no practical limit on group size, so this is the group to ask for if the WhatsApp one is full.",
+                "Request membership through Telegram from **R. C. Fernando** on **070 439 5240**, or from the support admins **Miss Dinu Samadhi** or **Miss Sankapali**, who are reached through Messenger only."
               ],
               "bullets": [
-                "Contact Miss Sankapali through Messenger",
+                "Through Telegram to 070 439 5240",
                 "or Miss Dinu Samadhi through Messenger",
-                "No waiting list"
+                "or Miss Sankapali through Messenger"
               ]
             }
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "note",
+          "title": "The Literature groups",
+          "text": [
+            "There are also **WhatsApp and Telegram groups for English Literature**, run on exactly the same footing: private, no invite link published, and an admin approves each member after checking the profile.",
+            "Ask for a place the same way - R. C. Fernando on **070 439 5240** by WhatsApp or Telegram, or the support admins through Messenger."
           ]
         },
         {
