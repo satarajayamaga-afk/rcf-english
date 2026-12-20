@@ -1884,11 +1884,29 @@ a:hover { color: var(--teal-700); }
   box-shadow: var(--shadow-2);
   transform: translateY(-2px);
 }
-.card--link a::after {
+/* The card is clickable all over, by stretching an invisible layer from its
+   own link across it. That link is the heading, and ONLY the heading: the
+   rule used to read ".card--link a", so every link in the card body stretched
+   itself over the whole card too, and the last one in the markup won. A card
+   whose text mentioned the past paper library sent the whole card there
+   instead of where its heading pointed. */
+/* ::before, not ::after: an external link already uses ::after for its own
+   marker (see .ext::after), and that rule sets a width and height of 0.72em.
+   This rule beats it on specificity for the properties it declares, but not
+   for width and height, so an overlay on ::after came out 15px square and the
+   card was not clickable at all. */
+.card--link > h3 > a::before {
   content: "";
   position: absolute;
   inset: 0;
   border-radius: var(--radius-lg);
+}
+/* A link inside the card text sits above that layer, so it can still be
+   followed on its own. */
+.card--link p a,
+.card--link li a {
+  position: relative;
+  z-index: 1;
 }
 .card--link:focus-within {
   border-color: var(--teal-600);
@@ -5998,11 +6016,20 @@ button.ee__sent:hover, button.ee__sent.is-on { background: #fff3c4; box-shadow: 
    it and also the reason it is used sparingly: see data/announcement.json.
    It ships with no "open" attribute, so nothing here is visible until the
    script opens it. */
+/* Shown with show(), not showModal(), so the page behind stays clickable -
+   see the note at the top of announce.js. A non-modal dialog is positioned
+   as an ordinary absolute box, so it is pinned here by hand. */
 .announce {
-  width: min(28rem, calc(100vw - 2rem));
+  position: fixed;
+  /* 5rem from the bottom, like the corner card: it keeps the panel clear
+     of the back-to-top control, which sits in the same corner with a higher
+     z-index and would otherwise be drawn over the close button. */
+  inset: auto 1rem 5rem auto;
+  z-index: 60;
+  width: min(26rem, calc(100vw - 2rem));
   max-height: calc(100vh - 3rem);
   padding: 0;
-  margin: auto;
+  margin: 0;
   background: var(--paper, #fff);
   border: 1px solid var(--line);
   border-top: 4px solid var(--teal-600);
@@ -6010,6 +6037,8 @@ button.ee__sent:hover, button.ee__sent.is-on { background: #fff3c4; box-shadow: 
   box-shadow: var(--shadow-3);
   overflow: auto;
 }
+/* Kept for a browser that still shows a backdrop; a non-modal dialog has
+   none, so on every current browser this does nothing. */
 .announce::backdrop { background: rgb(15 23 42 / 48%); }
 /* Chrome animates a dialog in from nothing unless told otherwise; this is a
    plain fade so the popup does not jump on to the screen. */
@@ -6046,3 +6075,22 @@ button.ee__sent:hover, button.ee__sent.is-on { background: #fff3c4; box-shadow: 
   cursor: pointer;
 }
 .announce__close:hover { background: var(--teal-050); border-color: var(--teal-600); color: var(--teal-800); }
+
+/* A picture at the top of a card - a Facebook page's cover photo, say. The
+   box keeps a 820:312 shape, which is what Facebook serves, so a cover drops
+   in without being squeezed; anything else is cropped to fit rather than
+   stretched. The radius follows the card's own corners. */
+.card__media {
+  margin: calc(var(--sp-5) * -1) calc(var(--sp-5) * -1) var(--sp-4);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  overflow: hidden;
+  background: var(--ink-050, #f1f5f9);
+  line-height: 0;
+}
+.card__media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 820 / 312;
+  object-fit: cover;
+}

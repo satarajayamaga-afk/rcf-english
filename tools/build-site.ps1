@@ -853,6 +853,16 @@ function RenderBlock($block) {
                 else { $cardCls += ' card--soon' }
                 if (P $item 'accent') { $cardCls += ' card--accent' }
                 $html += '<div class="' + $cardCls + '">'
+                $cardImg = [string](P $item 'image' '')
+                if ($cardImg) {
+                    $iw = [string](P $item 'imageWidth' '640')
+                    $ih = [string](P $item 'imageHeight' '244')
+                    # Decoration beside a heading that already names the thing
+                    # gets an empty alt; a picture that says something of its
+                    # own gets imageAlt and is described.
+                    $ialt = [string](P $item 'imageAlt' '')
+                    $html += '<p class="card__media"><img src="' + (E (Url $cardImg)) + '" alt="' + (E $ialt) + '" width="' + (E $iw) + '" height="' + (E $ih) + '" loading="lazy" decoding="async"></p>'
+                }
                 $icon = P $item 'icon'
                 if ($icon) {
                     $iconKey = [string]$icon

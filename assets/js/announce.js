@@ -13,14 +13,21 @@
 //
 // What keeps the cost down: it waits until the page has settled, it is shown
 // once per visitor rather than once per page, the build keeps it off any
-// page that is not indexed, and it is dismissed by Escape, by the backdrop,
-// by the close button or by following the link.
+// page that is not indexed, and it is dismissed by Escape, by the close
+// button or by following the link.
+//
+// IT IS NOT MODAL, AND MUST NOT BECOME MODAL. A modal <dialog> owns the
+// whole viewport: every click on the page, anywhere, reports the dialog as
+// its target. Shown with showModal() this popup swallowed the first click a
+// visitor made - on a link, a button, anything - closing itself and doing
+// nothing else, which reads exactly like a broken link. Shown with show() it
+// is a panel in the corner, and the page behind it stays live.
 //
 // The element is a real <dialog> with no "open" attribute, so with
 // JavaScript off the browser itself never shows it.
 
 const KEY = "rcf-announce-seen";
-const DELAY = 2200; // longer than the corner card's: this one covers the page
+const DELAY = 2200; // longer than the corner card's: this one is larger
 
 const box = document.getElementById("announce");
 if (box) {
@@ -66,6 +73,7 @@ if (box) {
     };
     const finish = () => {
       remember(id);
+      document.removeEventListener("keydown", esc);
       box.remove();
       if (opener && document.contains(opener)) opener.focus();
     };
@@ -79,22 +87,20 @@ if (box) {
     const go = box.querySelector(".announce__go");
     if (go) go.addEventListener("click", () => remember(id));
 
-    // A click on the backdrop reports the dialog itself as the target; a
-    // click anywhere inside the box does not.
-    box.addEventListener("click", (e) => { if (e.target === box) dismiss(); });
+    // Escape closes it. A non-modal dialog gets no help from the browser
+    // here, so it is wired by hand for every browser, not only old ones.
+    const esc = (e) => { if (e.key === "Escape" && box.open) { dismiss(); } };
+    document.addEventListener("keydown", esc);
 
     window.setTimeout(() => {
       if (!document.body.contains(box)) return;
       opener = document.activeElement;
-      if (typeof box.showModal === "function") {
-        box.showModal();
+      if (typeof box.show === "function") {
+        box.show();
       } else {
         // A browser without dialog support: show it as a plain panel rather
-        // than not at all. Escape is wired by hand only in this case.
+        // than not at all.
         box.setAttribute("open", "");
-        document.addEventListener("keydown", function esc(e) {
-          if (e.key === "Escape") { document.removeEventListener("keydown", esc); finish(); }
-        });
       }
       const first = box.querySelector(".announce__go, .announce__close");
       if (first) first.focus();
