@@ -144,14 +144,19 @@ for (const b of books) {
     .slice(0, 3)
     .map(o => o.id);
 
+  /* A series listing stands for one ebook per grade, not a single book, so
+     its page says "series" wherever a book page says "book". */
+  const isSeries = b.kind === "series";
+  const noun = isSeries ? "series" : "book";
+
   const blocks = [
     /* The card itself carries the cover, the price and the Buy button, so
        the page never restates them and they can never disagree. */
-    { type: "publications-catalogue", bookIds: [b.id], heading: "The book" },
+    { type: "publications-catalogue", bookIds: [b.id], heading: isSeries ? "The series" : "The book" },
     /* The prose block reads "text", not "body". Written as "body" it built
        without a warning and left every book page showing an "About this
        book" heading with nothing under it. */
-    { type: "prose", heading: "About this book", text: paragraphs(b.description) }
+    { type: "prose", heading: `About this ${noun}`, text: paragraphs(b.description) }
   ];
 
   if (siblings.length) {
@@ -166,9 +171,11 @@ for (const b of books) {
   /* A book ordered on its own WhatsApp number must send its receipt to
      that same number. Pointing the panel at the house number would have a
      buyer order on one line and pay to another. */
-  const payBlock = { type: "payment-instructions", purpose: "publication", heading: "How to buy this book",
+  const payBlock = { type: "payment-instructions", purpose: "publication", heading: isSeries ? "How to buy from this series" : "How to buy this book",
                 eyebrow: "Bank transfer",
-                intro: [`Open the panel below when you are ready to buy. Quote the product code ${b.code} so we know which book you have paid for.`] };
+                intro: [isSeries
+                  ? `Open the panel below when you are ready to buy. Quote the product code ${b.code} and the grade or grades you want, so we know which books you have paid for.`
+                  : `Open the panel below when you are ready to buy. Quote the product code ${b.code} so we know which book you have paid for.`] };
   if (b.whatsappInternational && b.whatsappDisplay) {
     payBlock.whatsappInternational = b.whatsappInternational;
     payBlock.whatsappDisplay = b.whatsappDisplay;

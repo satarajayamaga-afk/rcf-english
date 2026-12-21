@@ -62,7 +62,11 @@
     "image        Cover path, e.g. downloads/publications/cover-name.jpg",
     "             Covers keep their proportions and are never cropped.",
     "imageAlt     A short description of the cover, for screen readers.",
-    "published    false hides a title without deleting it."
+    "published    false hides a title without deleting it.",
+    "kind         Optional. 'series' for a listing that stands for one ebook",
+    "             per grade (the Grammar, Reading and Daily and Weekly Notes",
+    "             series). Its card and page then say 'series' where a",
+    "             single book says 'book'. Leave it out for a book."
   ],
   "books": [
     {
@@ -1213,6 +1217,7 @@
     {
       "id": "grammar-worksheets-series",
       "code": "PUB-206",
+      "kind": "series",
       "title": "English Grammar Worksheet Collections, Grades 3 to 13",
       "author": "R. C. Fernando",
       "audience": "Pupils of Grades 3 to 13, their parents and teachers",
@@ -1260,6 +1265,7 @@
     {
       "id": "reading-comprehension-series",
       "code": "PUB-207",
+      "kind": "series",
       "title": "English Reading Comprehension Collections, Grades 6 to 13",
       "author": "R. C. Fernando",
       "audience": "English teachers of Grades 6 to 13 and their pupils",
@@ -1846,6 +1852,7 @@
     {
       "id": "daily-weekly-notes-2027",
       "code": "PUB-813",
+      "kind": "series",
       "title": "Daily and Weekly Notes 2027 for English Teachers, Grades 3 to 13",
       "author": "R. C. Fernando",
       "audience": "English and General English teachers of Grades 3 to 13",

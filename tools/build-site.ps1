@@ -1926,8 +1926,11 @@ function RenderBlock($block) {
                 # link to it; on the book's own page the description follows in
                 # full, in paragraphs, so the card does not repeat it.
                 $d = [string](P $b 'description')
+                # A series listing (kind: series) stands for one ebook per
+                # grade, so it says 'series' wherever a single book says 'book'.
+                $noun = $(if ([string](P $b 'kind') -eq 'series') { 'series' } else { 'book' })
                 if ($d -and $bookPage) {
-                    $html += '<p class="pcard__more"><a href="' + (E (Url $bookPage)) + '">Read about this book</a></p>'
+                    $html += '<p class="pcard__more"><a href="' + (E (Url $bookPage)) + '">Read about this ' + $noun + '</a></p>'
                 }
                 $cn = [string](P $b 'coverNote')
                 if ($cn) { $html += '<p class="pcard__covernote">' + (E $cn) + '</p>' }
@@ -1956,7 +1959,7 @@ function RenderBlock($block) {
                 $samples = AsList (P $b 'sample')
                 if ($samples.Count -and -not $bookPage) {
                     $bt = [string](P $b 'title')
-                    $html += '<div class="psample"><p class="psample__label">Look inside the book</p>'
+                    $html += '<div class="psample"><p class="psample__label">Look inside the ' + $noun + '</p>'
                     $html += '<ul class="psample__pages">'
                     $sn = 0
                     foreach ($sp in $samples) {
@@ -1970,7 +1973,7 @@ function RenderBlock($block) {
                         $html += '<span class="visually-hidden">, opens the full-size page in a new tab</span></a></li>'
                     }
                     $html += '</ul>'
-                    $html += '<p class="psample__note">' + $samples.Count + ' sample page' + $(if ($samples.Count -ne 1) { 's' }) + ' from the book. Tap one to read it.</p>'
+                    $html += '<p class="psample__note">' + $samples.Count + ' sample page' + $(if ($samples.Count -ne 1) { 's' }) + ' from the ' + $noun + '. Tap one to read it.</p>'
                     $html += '</div>'
                 }
                 # ---- availability and purchase -------------------------------
