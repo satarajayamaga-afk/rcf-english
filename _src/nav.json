@@ -895,6 +895,11 @@
           "title": "More for teachers",
           "links": [
             {
+              "label": "RCF Journal",
+              "url": "journal/",
+              "note": "Writing on teaching and education, one piece a month"
+            },
+            {
               "label": "Provincial and National School Transfers",
               "url": "teacher-resources/national-and-provincial-transfers/",
               "note": "What the Ministry has and has not published"
@@ -1376,6 +1381,10 @@
     {
       "title": "RCF",
       "links": [
+        {
+          "label": "RCF Journal",
+          "url": "journal/"
+        },
         {
           "label": "RCF Online Academy",
           "url": "rcf-classes/"

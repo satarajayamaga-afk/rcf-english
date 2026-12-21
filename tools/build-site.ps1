@@ -5043,8 +5043,15 @@ function StructuredData($page, $canonical) {
 "@
     }
     elseif ($kind -eq 'Article') {
+        # The byline may be somebody other than the founder.
+        $byline = [string](P $page 'author' ([string]$script:Config.founderName))
+        $dates = ''
+        $published = [string](P $page 'datePublished' '')
+        if ($published) { $dates += ',"datePublished":' + (JsonString $published) }
+        $modified = [string](P $page 'dateModified' '')
+        if ($modified) { $dates += ',"dateModified":' + (JsonString $modified) }
         $blocks += @"
-{"@context":"https://schema.org","@type":"Article","headline":$(JsonString $name),"description":$(JsonString $desc),"url":$(JsonString $canonical),"inLanguage":"en","author":{"@type":"Person","name":$(JsonString $script:Config.founderName)},"publisher":{"@type":"Organization","name":$(JsonString $script:Config.siteName)}}
+{"@context":"https://schema.org","@type":"Article","headline":$(JsonString $name),"description":$(JsonString $desc),"url":$(JsonString $canonical),"inLanguage":"en"$dates,"author":{"@type":"Person","name":$(JsonString $byline)},"publisher":{"@type":"Organization","name":$(JsonString $script:Config.siteName)}}
 "@
     }
     else {

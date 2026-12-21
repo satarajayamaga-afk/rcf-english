@@ -1,0 +1,43 @@
+﻿{
+  "_generated": "Written by tools/journal-pages/gen.js from data/journal.json. Do not edit by hand.",
+  "pages": [
+    {
+      "slug": "journal",
+      "title": "RCF Journal",
+      "metaTitle": "RCF Journal | Writing on English Teaching and Education",
+      "description": "Writing on English language teaching and on education more widely: classroom practice, examinations and policy, and education in Sri Lanka.",
+      "keywords": "English language teaching articles, ELT writing, education in Sri Lanka, English teaching method, examination policy",
+      "kicker": "Articles and comment",
+      "kind": "page",
+      "schema": "WebPage",
+      "hero": {
+        "text": "Writing on English language teaching and on education more widely. One piece a month, dated and signed."
+      },
+      "blocks": [
+        {
+          "type": "callout",
+          "style": "note",
+          "title": "The first piece is being written",
+          "text": [
+            "This is where writing on English teaching and on education more widely will appear: one piece a month, dated and signed.",
+            "Until then, the [articles for teachers](teacher-resources/elt-articles/) collect practical pieces from *English Teaching Forum*, with the whole of each article attached, and the [updates page](updates/) carries what is new on this site."
+          ]
+        },
+        {
+          "type": "prose",
+          "heading": "About the Journal",
+          "level": "h2",
+          "text": [
+            "The rest of this site is reference material: it is meant to be found again, and it does not change much. The Journal is the part that is written at a particular moment and signed by the person who wrote it.",
+            "It is not an academic journal. There are no volume numbers and nothing here is peer-reviewed. It is a section of a website where a teacher writes about teaching, examinations, and what is changing in education.",
+            "Where an article summarises somebody else's published work, it belongs in the [articles for teachers](teacher-resources/elt-articles/) instead, where the author and the journal are credited and the original is attached."
+          ]
+        },
+        {
+          "type": "share",
+          "heading": "Share the Journal"
+        }
+      ]
+    }
+  ]
+}
