@@ -118,9 +118,9 @@
         {
           "type": "relatedBooks",
           "books": [
+            "scholarship-english-made-easy",
             "slow-learners-g7",
-            "slow-learners-g8",
-            "slow-learners-g9"
+            "slow-learners-g8"
           ],
           "heading": "Others in this category",
           "text": [
@@ -134,6 +134,86 @@
           "eyebrow": "Bank transfer",
           "intro": [
             "Open the panel below when you are ready to buy. Quote the product code PUB-107 so we know which book you have paid for."
+          ]
+        },
+        {
+          "type": "cards",
+          "heading": "Keep looking",
+          "columns": "2",
+          "items": [
+            {
+              "title": "All RCF Publications",
+              "url": "rcf-publications/",
+              "text": [
+                "Every published title: school support books, study guides, grammar, spoken English and teacher lesson plan books."
+              ]
+            },
+            {
+              "title": "Free lesson plans and resources",
+              "url": "teacher-resources/",
+              "text": [
+                "Free material for teachers, including five complete lessons from each Teacher's Lesson Plan Book."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "rcf-publications/scholarship-english-made-easy",
+      "title": "Scholarship English Made Easy: Grade 5 Scholarship Examination",
+      "metaTitle": "Scholarship English Made Easy | RCF Publications",
+      "description": "A bilingual English and Sinhala study guide and practice book for the English section of Paper II of the Grade 5 Scholarship Examination.",
+      "tags": [
+        "School English support books",
+        "RCF Publications",
+        "R. C. Fernando"
+      ],
+      "hero": {
+        "text": "For Pupils of Grades 3, 4 and 5, their parents and teachers. 103 pages. PDF eBook — Rs. 500/=",
+        "buttons": [
+          {
+            "label": "All publications",
+            "url": "rcf-publications/",
+            "style": "btn--ghost-light"
+          }
+        ]
+      },
+      "blocks": [
+        {
+          "type": "publications-catalogue",
+          "bookIds": [
+            "scholarship-english-made-easy"
+          ],
+          "heading": "The book"
+        },
+        {
+          "type": "prose",
+          "heading": "About this book",
+          "text": [
+            "A bilingual English and Sinhala study guide and practice book for the English section of Paper II of the Grade 5 Scholarship Examination. Twelve vocabulary units cover the everyday words a child needs: family, school, the body, colours and numbers, food, animals, plants, the home, jobs, places, days and months, and action words, each with Sinhala meanings and practice in the style of the examination.",
+            "Five more units build sentences, grammar, everyday expressions, translation and spelling. Then come the English questions from the 2020, 2021 and 2022 papers, twelve model papers, three revision tests, last-week and exam-day tips, an A to Z dictionary of 555 words and a full answer key. Instructions and tips are given in both languages, so a parent can help at home. The contents page is clickable and every page has a home icon that returns to it."
+          ]
+        },
+        {
+          "type": "relatedBooks",
+          "books": [
+            "grade-6-new-syllabus-term-1",
+            "slow-learners-g7",
+            "slow-learners-g8"
+          ],
+          "heading": "Others in this category",
+          "text": [
+            "More school english support books from RCF Publications."
+          ]
+        },
+        {
+          "type": "payment-instructions",
+          "purpose": "publication",
+          "heading": "How to buy this book",
+          "eyebrow": "Bank transfer",
+          "intro": [
+            "Open the panel below when you are ready to buy. Quote the product code PUB-108 so we know which book you have paid for."
           ]
         },
         {
@@ -198,8 +278,8 @@
           "type": "relatedBooks",
           "books": [
             "grade-6-new-syllabus-term-1",
-            "slow-learners-g8",
-            "slow-learners-g9"
+            "scholarship-english-made-easy",
+            "slow-learners-g8"
           ],
           "heading": "Others in this category",
           "text": [
@@ -277,8 +357,8 @@
           "type": "relatedBooks",
           "books": [
             "grade-6-new-syllabus-term-1",
-            "slow-learners-g7",
-            "slow-learners-g9"
+            "scholarship-english-made-easy",
+            "slow-learners-g7"
           ],
           "heading": "Others in this category",
           "text": [
@@ -356,8 +436,8 @@
           "type": "relatedBooks",
           "books": [
             "grade-6-new-syllabus-term-1",
-            "slow-learners-g7",
-            "slow-learners-g8"
+            "scholarship-english-made-easy",
+            "slow-learners-g7"
           ],
           "heading": "Others in this category",
           "text": [
@@ -435,8 +515,8 @@
           "type": "relatedBooks",
           "books": [
             "grade-6-new-syllabus-term-1",
-            "slow-learners-g7",
-            "slow-learners-g8"
+            "scholarship-english-made-easy",
+            "slow-learners-g7"
           ],
           "heading": "Others in this category",
           "text": [
@@ -514,8 +594,8 @@
           "type": "relatedBooks",
           "books": [
             "grade-6-new-syllabus-term-1",
-            "slow-learners-g7",
-            "slow-learners-g8"
+            "scholarship-english-made-easy",
+            "slow-learners-g7"
           ],
           "heading": "Others in this category",
           "text": [
@@ -1316,6 +1396,167 @@
           "eyebrow": "Bank transfer",
           "intro": [
             "Open the panel below when you are ready to buy. Quote the product code PUB-403 so we know which book you have paid for."
+          ]
+        },
+        {
+          "type": "cards",
+          "heading": "Keep looking",
+          "columns": "2",
+          "items": [
+            {
+              "title": "All RCF Publications",
+              "url": "rcf-publications/",
+              "text": [
+                "Every published title: school support books, study guides, grammar, spoken English and teacher lesson plan books."
+              ]
+            },
+            {
+              "title": "Free lesson plans and resources",
+              "url": "teacher-resources/",
+              "text": [
+                "Free material for teachers, including five complete lessons from each Teacher's Lesson Plan Book."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "rcf-publications/grade-9-literature-anthology-study-guide",
+      "title": "Grade 9 English Literature: Anthology and Study Guide",
+      "metaTitle": "Grade 9 English Literature: Anthology and Study Guide",
+      "description": "Twenty poems, five short stories and a one-act play for Grade 9, complete with a full study guide in the same volume.",
+      "tags": [
+        "Literature study guides",
+        "RCF Publications",
+        "R. C. Fernando"
+      ],
+      "hero": {
+        "text": "For Grade 9 Literature students and teachers. 177 pages. PDF eBook — Rs. 500/=",
+        "buttons": [
+          {
+            "label": "All publications",
+            "url": "rcf-publications/",
+            "style": "btn--ghost-light"
+          }
+        ]
+      },
+      "blocks": [
+        {
+          "type": "publications-catalogue",
+          "bookIds": [
+            "grade-9-literature-anthology-study-guide"
+          ],
+          "heading": "The book"
+        },
+        {
+          "type": "prose",
+          "heading": "About this book",
+          "text": [
+            "Twenty poems, five short stories and a one-act play for Grade 9, complete with a full study guide in the same volume. The poets include Christina Rossetti, Robert Louis Stevenson, William Wordsworth, Rabindranath Tagore and Sarojini Naidu; the stories are by Tolstoy, Andersen, Tagore, Kipling and Leacock; and the play is a new classroom adaptation of The Monkey's Paw.",
+            "Each text is followed by a note on the writer, a glossary, an explanation in plain English, the themes and literary devices, and questions that move from quick recall to extracts and short written answers. There are pair, group and drama activities, three revision papers and an answer key. None of the texts is on the current O/L Literature syllabus, so the book prepares students for that course without repeating it.",
+            "The contents page is clickable and a Home link on every page returns to it. The texts are also sold on their own, without the notes, as a separate anthology."
+          ]
+        },
+        {
+          "type": "relatedBooks",
+          "books": [
+            "ol-poetry-made-easy",
+            "al-poetry-exam-practice",
+            "al-short-stories-guide"
+          ],
+          "heading": "Others in this category",
+          "text": [
+            "More literature study guides from RCF Publications."
+          ]
+        },
+        {
+          "type": "payment-instructions",
+          "purpose": "publication",
+          "heading": "How to buy this book",
+          "eyebrow": "Bank transfer",
+          "intro": [
+            "Open the panel below when you are ready to buy. Quote the product code PUB-410 so we know which book you have paid for."
+          ]
+        },
+        {
+          "type": "cards",
+          "heading": "Keep looking",
+          "columns": "2",
+          "items": [
+            {
+              "title": "All RCF Publications",
+              "url": "rcf-publications/",
+              "text": [
+                "Every published title: school support books, study guides, grammar, spoken English and teacher lesson plan books."
+              ]
+            },
+            {
+              "title": "Free lesson plans and resources",
+              "url": "teacher-resources/",
+              "text": [
+                "Free material for teachers, including five complete lessons from each Teacher's Lesson Plan Book."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "rcf-publications/grade-9-literature-anthology",
+      "title": "Grade 9 English Literature: An Anthology of Poems, Short Stories and Drama",
+      "metaTitle": "Grade 9 English Literature | RCF Publications",
+      "description": "The reading book on its own: twenty poems, five short stories and a one-act play for Grade 9, selected by R. C.",
+      "tags": [
+        "Literature study guides",
+        "RCF Publications",
+        "R. C. Fernando"
+      ],
+      "hero": {
+        "text": "For Grade 9 Literature students and teachers. 59 pages. PDF eBook — Rs. 500/=",
+        "buttons": [
+          {
+            "label": "All publications",
+            "url": "rcf-publications/",
+            "style": "btn--ghost-light"
+          }
+        ]
+      },
+      "blocks": [
+        {
+          "type": "publications-catalogue",
+          "bookIds": [
+            "grade-9-literature-anthology"
+          ],
+          "heading": "The book"
+        },
+        {
+          "type": "prose",
+          "heading": "About this book",
+          "text": [
+            "The reading book on its own: twenty poems, five short stories and a one-act play for Grade 9, selected by R. C. Fernando, with no notes or questions between the reader and the text. The poems run from Who Has Seen the Wind? and The Owl and the Pussy-cat to Paper Boats and Palanquin Bearers. The stories are The Three Questions, The Emperor's New Clothes, The Cabuliwallah, How the Rhinoceros Got His Skin and My Financial Career, and the play is a three-scene classroom adaptation of The Monkey's Paw.",
+            "Every text names its writer and where it first appeared, and a section at the back introduces the writers. It suits a class set, reading aloud and performance. For notes, glossaries, questions and answers on the same texts, choose the Anthology and Study Guide instead; it already contains everything in this book."
+          ]
+        },
+        {
+          "type": "relatedBooks",
+          "books": [
+            "ol-poetry-made-easy",
+            "al-poetry-exam-practice",
+            "al-short-stories-guide"
+          ],
+          "heading": "Others in this category",
+          "text": [
+            "More literature study guides from RCF Publications."
+          ]
+        },
+        {
+          "type": "payment-instructions",
+          "purpose": "publication",
+          "heading": "How to buy this book",
+          "eyebrow": "Bank transfer",
+          "intro": [
+            "Open the panel below when you are ready to buy. Quote the product code PUB-411 so we know which book you have paid for."
           ]
         },
         {
@@ -2762,6 +3003,87 @@
       ]
     },
     {
+      "slug": "rcf-publications/literature-lesson-plan-book-grade-6-new-syllabus",
+      "title": "Grade 6 English Literature, New Syllabus: Teacher's Lesson Plan Book (Term 1, Module 1)",
+      "metaTitle": "Grade 6 English Literature, New Syllabus | RCF Publications",
+      "description": "Literature in English is new to Grade 6, and many teachers will be taking it for the first time.",
+      "tags": [
+        "Teacher lesson plan books",
+        "RCF Publications",
+        "R. C. Fernando"
+      ],
+      "hero": {
+        "text": "For Teachers of Grade 6 Literature in English. 57 pages. PDF eBook — Rs. 500/=",
+        "buttons": [
+          {
+            "label": "All publications",
+            "url": "rcf-publications/",
+            "style": "btn--ghost-light"
+          }
+        ]
+      },
+      "blocks": [
+        {
+          "type": "publications-catalogue",
+          "bookIds": [
+            "literature-lesson-plan-book-grade-6-new-syllabus"
+          ],
+          "heading": "The book"
+        },
+        {
+          "type": "prose",
+          "heading": "About this book",
+          "text": [
+            "Literature in English is new to Grade 6, and many teachers will be taking it for the first time. This book turns the ten weeks of Term 1, Module 1, Into the Wild, into 23 complete lesson plans of 40 minutes. Every activity in the module has a place in a plan, and every plan has its answers. Each one runs Presentation, Practice, Production and Assessment, with learning outcomes, teaching aids, support and challenge ideas, a teacher's tip and homework.",
+            "The assessment guide explains the marks for the three formative assessments and the summative assessment in simple words, and the mark sheets are at the back. There is also a term plan, a shorter route for schools with one period a week, printable classroom resources, a glossary of literary terms and record sheets.",
+            "The poems and the story are not reprinted: the plans refer to the page and activity numbers in the module. This is an independent companion, not an official publication of the National Institute of Education."
+          ]
+        },
+        {
+          "type": "relatedBooks",
+          "books": [
+            "lesson-plan-book-grade-3",
+            "lesson-plan-book-grade-4",
+            "lesson-plan-book-grade-5"
+          ],
+          "heading": "Others in this category",
+          "text": [
+            "More teacher lesson plan books from RCF Publications."
+          ]
+        },
+        {
+          "type": "payment-instructions",
+          "purpose": "publication",
+          "heading": "How to buy this book",
+          "eyebrow": "Bank transfer",
+          "intro": [
+            "Open the panel below when you are ready to buy. Quote the product code PUB-814 so we know which book you have paid for."
+          ]
+        },
+        {
+          "type": "cards",
+          "heading": "Keep looking",
+          "columns": "2",
+          "items": [
+            {
+              "title": "All RCF Publications",
+              "url": "rcf-publications/",
+              "text": [
+                "Every published title: school support books, study guides, grammar, spoken English and teacher lesson plan books."
+              ]
+            },
+            {
+              "title": "Free lesson plans and resources",
+              "url": "teacher-resources/",
+              "text": [
+                "Free material for teachers, including five complete lessons from each Teacher's Lesson Plan Book."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "slug": "rcf-publications/lesson-plan-book-grade-7",
       "title": "Grade 7 English: Teacher's Lesson Plan Book",
       "metaTitle": "Grade 7 English: Teacher's Lesson Plan Book",
@@ -3136,6 +3458,87 @@
           "eyebrow": "Bank transfer",
           "intro": [
             "Open the panel below when you are ready to buy. Quote the product code PUB-806 so we know which book you have paid for."
+          ]
+        },
+        {
+          "type": "cards",
+          "heading": "Keep looking",
+          "columns": "2",
+          "items": [
+            {
+              "title": "All RCF Publications",
+              "url": "rcf-publications/",
+              "text": [
+                "Every published title: school support books, study guides, grammar, spoken English and teacher lesson plan books."
+              ]
+            },
+            {
+              "title": "Free lesson plans and resources",
+              "url": "teacher-resources/",
+              "text": [
+                "Free material for teachers, including five complete lessons from each Teacher's Lesson Plan Book."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "rcf-publications/literature-lesson-plan-book-grades-10-11",
+      "title": "O/L English Literature, Grades 10 and 11: Teacher's Lesson Plan Book",
+      "metaTitle": "O/L English Literature, Grades 10 and 11 | RCF Publications",
+      "description": "A ready plan for every lesson of the two-year O/L Literature course: 142 plans in 38 units, covering the 20 poems, 4 prose texts, 2 plays and the class nov.",
+      "tags": [
+        "Teacher lesson plan books",
+        "RCF Publications",
+        "R. C. Fernando"
+      ],
+      "hero": {
+        "text": "For Teachers of O/L English Literature. 211 pages. PDF eBook — Rs. 500/=",
+        "buttons": [
+          {
+            "label": "All publications",
+            "url": "rcf-publications/",
+            "style": "btn--ghost-light"
+          }
+        ]
+      },
+      "blocks": [
+        {
+          "type": "publications-catalogue",
+          "bookIds": [
+            "literature-lesson-plan-book-grades-10-11"
+          ],
+          "heading": "The book"
+        },
+        {
+          "type": "prose",
+          "heading": "About this book",
+          "text": [
+            "A ready plan for every lesson of the two-year O/L Literature course: 142 plans in 38 units, covering the 20 poems, 4 prose texts, 2 plays and the class novel in Appreciation of English Literary Texts. The plans follow the order of the texts in the syllabus, term by term, for both grades. Each is a 40-minute lesson with Presentation, Practice, Production and Assessment, learning outcomes, teaching aids, notes and answers, a teacher's tip and homework.",
+            "The novel plans give the details for all three choices: The Prince and the Pauper, Bringing Tony Home and The Vendor of Sweets. Lessons on context questions and essays are built in, and the book also has an examination guide, term plans, a glossary of literary terms and record sheets. The prescribed texts are not reprinted, so teach with the anthology beside you.",
+            "This is an independent companion, not an official publication of the Ministry of Education or the National Institute of Education."
+          ]
+        },
+        {
+          "type": "relatedBooks",
+          "books": [
+            "lesson-plan-book-grade-3",
+            "lesson-plan-book-grade-4",
+            "lesson-plan-book-grade-5"
+          ],
+          "heading": "Others in this category",
+          "text": [
+            "More teacher lesson plan books from RCF Publications."
+          ]
+        },
+        {
+          "type": "payment-instructions",
+          "purpose": "publication",
+          "heading": "How to buy this book",
+          "eyebrow": "Bank transfer",
+          "intro": [
+            "Open the panel below when you are ready to buy. Quote the product code PUB-815 so we know which book you have paid for."
           ]
         },
         {
