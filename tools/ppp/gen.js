@@ -333,6 +333,7 @@ function unitList(g) {
 const annualBlocks = [
   { type: "callout", style: "tip", title: "How to use these templates", text: [
     "Copy the headings into your record book or print this page. For the Competencies column, see [English Competencies and Competency Levels by Grade](teacher-resources/competency-levels/). The units are listed in the order of each grade's Pupil's Book. **Fill in the term, weeks and dates from your own school calendar**; term dates and the number of English periods change from year to year and from school to school, so we have not filled them in for you.",
+    "**For notes already filled in with the 2027 dates and lessons,** see [English Term Notes 2027, Grades 3 to 13](teacher-resources/term-notes-2027/).",
     "These forms were written by RCF English and may be copied and adapted freely."
   ] },
   { type: "table", heading: "1. Annual plan (scheme of work)", caption: "Annual plan template. One row for each unit.",
