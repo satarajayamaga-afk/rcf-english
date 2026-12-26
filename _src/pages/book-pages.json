@@ -47,12 +47,101 @@
           ]
         },
         {
+          "type": "relatedBooks",
+          "books": [
+            "my-big-alphabet-practice-book"
+          ],
+          "heading": "Others in this category",
+          "text": [
+            "More early reading and phonics from RCF Publications."
+          ]
+        },
+        {
           "type": "payment-instructions",
           "purpose": "publication",
           "heading": "How to buy this book",
           "eyebrow": "Bank transfer",
           "intro": [
             "Open the panel below when you are ready to buy. Quote the product code PUB-001 so we know which book you have paid for."
+          ]
+        },
+        {
+          "type": "cards",
+          "heading": "Keep looking",
+          "columns": "2",
+          "items": [
+            {
+              "title": "All RCF Publications",
+              "url": "rcf-publications/",
+              "text": [
+                "Every published title: school support books, study guides, grammar, spoken English and teacher lesson plan books."
+              ]
+            },
+            {
+              "title": "Free lesson plans and resources",
+              "url": "teacher-resources/",
+              "text": [
+                "Free material for teachers, including five complete lessons from each Teacher's Lesson Plan Book."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "rcf-publications/my-big-alphabet-practice-book",
+      "title": "My Big Alphabet Practice Book: Nursery and Grade 1",
+      "metaTitle": "My Big Alphabet Practice Book: Nursery and Grade 1",
+      "description": "A full-colour first writing book that takes a child from drawing lines to writing a sentence.",
+      "tags": [
+        "Early reading and phonics",
+        "RCF Publications",
+        "R. C. Fernando"
+      ],
+      "hero": {
+        "text": "For Nursery and Grade 1 children, their parents and teachers. 128 pages. PDF eBook — Rs. 500/=",
+        "buttons": [
+          {
+            "label": "All publications",
+            "url": "rcf-publications/",
+            "style": "btn--ghost-light"
+          }
+        ]
+      },
+      "blocks": [
+        {
+          "type": "publications-catalogue",
+          "bookIds": [
+            "my-big-alphabet-practice-book"
+          ],
+          "heading": "The book"
+        },
+        {
+          "type": "prose",
+          "heading": "About this book",
+          "text": [
+            "A full-colour first writing book that takes a child from drawing lines to writing a sentence. It begins with seven pages of warm-up lines: straight lines, slides, zigzags, hills, waves and circles. Then every letter from A to Z has three pages of its own. The first shows the letter very large, with numbered arrows for each stroke, a big picture and more words to say, with Sinhala meanings.",
+            "The second has wide coloured writing lines to trace and write on, and a box where the child covers the letter and writes it from memory. The third is a game, a listening activity and two whole words to write. Scan the code on a letter's writing page, or tap it in the ebook, and the same letter opens on this website, where the child can watch it being written and trace it on the screen.",
+            "A guide at the front, in English and Sinhala, shows parents how to use the book and the website together. The last part is for Grade 1: letters that are easy to mix up, such as b and d, sounds such as p and f or v and w, alphabet order, dot to dot, thirty picture words, first sentences and a certificate. Notes for parents are in English and Sinhala."
+          ]
+        },
+        {
+          "type": "relatedBooks",
+          "books": [
+            "phonics-sri-lankan"
+          ],
+          "heading": "Others in this category",
+          "text": [
+            "More early reading and phonics from RCF Publications."
+          ]
+        },
+        {
+          "type": "payment-instructions",
+          "purpose": "publication",
+          "heading": "How to buy this book",
+          "eyebrow": "Bank transfer",
+          "intro": [
+            "Open the panel below when you are ready to buy. Quote the product code PUB-002 so we know which book you have paid for."
           ]
         },
         {

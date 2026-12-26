@@ -40,7 +40,7 @@ const CAPITALS = {
   F: ["M10 15 L10 85", "M10 15 L48 15", "M10 50 L42 50"],
   G: ["M52 27 C44 12 26 13 18 20 C6 31 6 69 18 80 C28 89 48 88 52 70 L52 56 L34 56"],
   H: ["M10 15 L10 85", "M50 15 L50 85", "M10 50 L50 50"],
-  I: ["M20 15 L20 85"],
+  I: ["M24 15 L24 85", "M10 15 L38 15", "M10 85 L38 85"],
   J: ["M44 15 L44 64 C44 90 14 90 10 70"],
   K: ["M10 15 L10 85", "M48 15 L10 57", "M25 42 L50 85"],
   L: ["M10 15 L10 85 L46 85"],
@@ -446,12 +446,36 @@ function setUp(root) {
     if (ev.key === "ArrowLeft") { ev.preventDefault(); go(index - 1); }
   });
 
+  /* My Big Alphabet Practice Book has a code on each letter's page that ends
+     in #A, #B and so on. Open the board at that letter. */
+  function fromAddress() {
+    const wanted = decodeURIComponent(location.hash.slice(1)).toUpperCase();
+    if (!/^[A-Z]$/.test(wanted)) return false;
+    const i = items.findIndex((it) => it.letter.toUpperCase() === wanted);
+    if (i < 0) return false;
+    index = i;
+    return true;
+  }
+  const linked = fromAddress();
+
   paintSound();
   paintPicker();
   paintCaption();
   /* Draw the first letter finished rather than animating on arrival: motion
      and sound wait until the visitor chooses to start. */
   showComplete(buildGlyph());
+  if (linked) app.scrollIntoView({ block: "start" });
+
+  window.addEventListener("hashchange", () => {
+    if (!fromAddress()) return;
+    run.cancelled = true;
+    Speech.cancel();
+    setTracing(false);
+    paintPicker();
+    paintCaption();
+    showComplete(buildGlyph());
+    app.scrollIntoView({ block: "start" });
+  });
 }
 
 document.querySelectorAll("[data-abc]").forEach(setUp);
