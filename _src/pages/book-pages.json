@@ -1512,6 +1512,87 @@
       ]
     },
     {
+      "slug": "rcf-publications/grade-6-literature-study-guide-new-syllabus",
+      "title": "Grade 6 English Literature, New Syllabus: Study Guide (Term 1, Module 1)",
+      "metaTitle": "Grade 6 English Literature, New Syllabus: Study Guide",
+      "description": "A complete companion to Term 1, Module 1, Into the Wild, in the new Grade 6 Literature in English syllabus.",
+      "tags": [
+        "Literature study guides",
+        "RCF Publications",
+        "R. C. Fernando"
+      ],
+      "hero": {
+        "text": "For Grade 6 Literature in English students, parents and teachers. 112 pages. PDF eBook — Rs. 500/=",
+        "buttons": [
+          {
+            "label": "All publications",
+            "url": "rcf-publications/",
+            "style": "btn--ghost-light"
+          }
+        ]
+      },
+      "blocks": [
+        {
+          "type": "publications-catalogue",
+          "bookIds": [
+            "grade-6-literature-study-guide-new-syllabus"
+          ],
+          "heading": "The book"
+        },
+        {
+          "type": "prose",
+          "heading": "About this book",
+          "text": [
+            "A complete companion to Term 1, Module 1, Into the Wild, in the new Grade 6 Literature in English syllabus. Every poem and the whole story, Bee-Friendly World, are explained in simple English, with word lists, notes on the writer's craft and answers to the module activities. A toolkit at the front teaches line and stanza, rhyme, rhythm, similes and how to build a good answer.",
+            "There is step-by-step help for the three assessment points, including a full sample skit and sample acrostic poems, then model answers and three practice papers for the final assessment. Extra reading brings in a folk tale, a fairy tale, a short play, non-fiction and new poems, and the book closes with a glossary, a quick quiz and answers.",
+            "The contents page is clickable and the text is set in large 13-point type. The module's poems and story are explained but not reprinted, so keep the module beside you. This is an independent study guide, not an official publication of the National Institute of Education."
+          ]
+        },
+        {
+          "type": "relatedBooks",
+          "books": [
+            "ol-poetry-made-easy",
+            "al-poetry-exam-practice",
+            "al-short-stories-guide"
+          ],
+          "heading": "Others in this category",
+          "text": [
+            "More literature study guides from RCF Publications."
+          ]
+        },
+        {
+          "type": "payment-instructions",
+          "purpose": "publication",
+          "heading": "How to buy this book",
+          "eyebrow": "Bank transfer",
+          "intro": [
+            "Open the panel below when you are ready to buy. Quote the product code PUB-412 so we know which book you have paid for."
+          ]
+        },
+        {
+          "type": "cards",
+          "heading": "Keep looking",
+          "columns": "2",
+          "items": [
+            {
+              "title": "All RCF Publications",
+              "url": "rcf-publications/",
+              "text": [
+                "Every published title: school support books, study guides, grammar, spoken English and teacher lesson plan books."
+              ]
+            },
+            {
+              "title": "Free lesson plans and resources",
+              "url": "teacher-resources/",
+              "text": [
+                "Free material for teachers, including five complete lessons from each Teacher's Lesson Plan Book."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "slug": "rcf-publications/grade-9-literature-anthology-study-guide",
       "title": "Grade 9 English Literature: Anthology and Study Guide",
       "metaTitle": "Grade 9 English Literature: Anthology and Study Guide",
