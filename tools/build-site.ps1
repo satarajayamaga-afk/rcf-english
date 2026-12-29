@@ -2915,7 +2915,7 @@ function RenderBlock($block) {
                         $why = [string](P $b 'audience')
                         if ($why) { $html += '<span class="minibook__meta">' + (E $why) + '</span>' }
                         if (([string](P $b 'availability' 'in-preparation')) -eq 'available') {
-                            $html += '<a class="minibook__link" href="' + (E (Url 'rcf-publications/')) + '">See it in RCF Publications</a>'
+                            $html += '<a class="minibook__link" href="' + (E (Url ('rcf-publications/' + [string](P $b 'id') + '/'))) + '">See this book<span class="visually-hidden">: ' + (E ([string](P $b 'title'))) + '</span></a>'
                         }
                         else {
                             $html += '<span class="minibook__soon">In preparation</span>'

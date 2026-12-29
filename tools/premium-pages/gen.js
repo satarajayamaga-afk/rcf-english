@@ -115,15 +115,11 @@ for (const p of products) {
     { type: "prose", heading: "What is in it", text: paragraphs(p.description) }
   ];
 
-  /* The nearest grades, not the first three in the file: a teacher looking
-     at Grade 11 is far more likely to want 10 and 12 than 6, 7 and 8. The
-     grade is read off the id, which ends in it. */
+  /* Every other grade of the same collection, in grade order. The grade is
+     read off the id, which ends in it. */
   const gradeOf = id => { const m = String(id).match(/(\d+)$/); return m ? +m[1] : 0; };
-  const here = gradeOf(p.id);
   const siblings = products
     .filter(o => o.id !== p.id && o.resourceType === p.resourceType && o.skill === p.skill)
-    .sort((a, b) => Math.abs(gradeOf(a.id) - here) - Math.abs(gradeOf(b.id) - here))
-    .slice(0, 3)
     .map(o => o.id)
     .sort((a, b) => gradeOf(a) - gradeOf(b));
   if (siblings.length) {

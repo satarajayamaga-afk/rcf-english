@@ -139,10 +139,15 @@ for (const b of books) {
   seen.add(b.id);
   if (!b.description) { warnings.push(`${b.code} has no description`); continue; }
 
-  const siblings = books
+  /* Every other title in the category, not a sample: a reader on one study
+     guide should see all the others. */
+  const sameCategory = books
     .filter(o => o.id !== b.id && o.category === b.category)
-    .slice(0, 3)
     .map(o => o.id);
+  /* A book alone in its category would show nothing, so its record may name
+     its nearest companions in "related". */
+  const companions = (b.related || []).filter(id => id !== b.id && books.some(o => o.id === id));
+  const siblings = sameCategory.length ? sameCategory : companions;
 
   /* A series listing stands for one ebook per grade, not a single book, so
      its page says "series" wherever a book page says "book". */
@@ -163,8 +168,8 @@ for (const b of books) {
     blocks.push({
       type: "relatedBooks",
       books: siblings,
-      heading: "Others in this category",
-      text: [`More ${b.category.toLowerCase()} from RCF Publications.`]
+      heading: sameCategory.length ? "Others in this category" : "Related books",
+      text: [sameCategory.length ? `More ${b.category.toLowerCase()} from RCF Publications.` : "More from RCF Publications for the same readers."]
     });
   }
 
