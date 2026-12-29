@@ -1071,7 +1071,7 @@
           "books": [
             "al-poetry-exam-practice",
             "al-short-stories-guide",
-            "prince-and-pauper-guide"
+            "othello-study-guide"
           ],
           "heading": "Others in this category",
           "text": [
@@ -1151,7 +1151,7 @@
           "books": [
             "ol-poetry-made-easy",
             "al-short-stories-guide",
-            "prince-and-pauper-guide"
+            "othello-study-guide"
           ],
           "heading": "Others in this category",
           "text": [
@@ -1232,7 +1232,7 @@
           "books": [
             "ol-poetry-made-easy",
             "al-poetry-exam-practice",
-            "prince-and-pauper-guide"
+            "othello-study-guide"
           ],
           "heading": "Others in this category",
           "text": [
@@ -1246,6 +1246,87 @@
           "eyebrow": "Bank transfer",
           "intro": [
             "Open the panel below when you are ready to buy. Quote the product code PUB-407 so we know which book you have paid for."
+          ]
+        },
+        {
+          "type": "cards",
+          "heading": "Keep looking",
+          "columns": "2",
+          "items": [
+            {
+              "title": "All RCF Publications",
+              "url": "rcf-publications/",
+              "text": [
+                "Every published title: school support books, study guides, grammar, spoken English and teacher lesson plan books."
+              ]
+            },
+            {
+              "title": "Free lesson plans and resources",
+              "url": "teacher-resources/",
+              "text": [
+                "Free material for teachers, including five complete lessons from each Teacher's Lesson Plan Book."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "rcf-publications/othello-study-guide",
+      "title": "Othello: A Complete Study Guide for A/L English Literature",
+      "metaTitle": "Othello: A Complete Study Guide for A/L English Literature",
+      "description": "A full guide to Shakespeare's Othello for the drama section of G.C.E. (A/L) English, written in clear, simple English.",
+      "tags": [
+        "Literature study guides",
+        "RCF Publications",
+        "R. C. Fernando"
+      ],
+      "hero": {
+        "text": "For A/L English Literature students and teachers. 130 pages. PDF eBook — Rs. 500/=",
+        "buttons": [
+          {
+            "label": "All publications",
+            "url": "rcf-publications/",
+            "style": "btn--ghost-light"
+          }
+        ]
+      },
+      "blocks": [
+        {
+          "type": "publications-catalogue",
+          "bookIds": [
+            "othello-study-guide"
+          ],
+          "heading": "The book"
+        },
+        {
+          "type": "prose",
+          "heading": "About this book",
+          "text": [
+            "A full guide to Shakespeare's Othello for the drama section of G.C.E. (A/L) English, written in clear, simple English. It explains all fifteen scenes, studies every character from Othello and Iago to Bianca, and covers nine themes, including the six named in the NIE Resource Book. Chapters on background, dramatic technique, language, critics and performance follow.",
+            "The examination section draws on the 2023 marking scheme: thirteen context questions with model answers and six more to practise, six full model essays with notes on why each one works, ten essay plans and eight further questions. The book closes with a quotation bank, a timeline, a glossary and a quick test with answers.",
+            "The contents page is clickable, and a HOME button on the pages brings you back to it. Key passages are quoted but the whole play is not reprinted, so keep your school edition beside you. This is an independent study guide, not an official publication of the National Institute of Education."
+          ]
+        },
+        {
+          "type": "relatedBooks",
+          "books": [
+            "ol-poetry-made-easy",
+            "al-poetry-exam-practice",
+            "al-short-stories-guide"
+          ],
+          "heading": "Others in this category",
+          "text": [
+            "More literature study guides from RCF Publications."
+          ]
+        },
+        {
+          "type": "payment-instructions",
+          "purpose": "publication",
+          "heading": "How to buy this book",
+          "eyebrow": "Bank transfer",
+          "intro": [
+            "Open the panel below when you are ready to buy. Quote the product code PUB-413 so we know which book you have paid for."
           ]
         },
         {
