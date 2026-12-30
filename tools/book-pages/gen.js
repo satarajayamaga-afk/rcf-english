@@ -204,6 +204,7 @@ for (const b of books) {
     title: b.title,
     metaTitle: metaTitle(b.title, takenTitles),
     description: metaDescription(b.description, b.title),
+    ...(b.ogImage ? { ogImage: b.ogImage, ogImageAlt: b.ogImageAlt } : {}),
     tags: [b.category, "RCF Publications", b.author].filter(Boolean),
     hero: { text: heroBits.join(" "), buttons: [
       { label: "All publications", url: "rcf-publications/", style: "btn--ghost-light" }
