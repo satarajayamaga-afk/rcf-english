@@ -6,8 +6,8 @@
       "ogImageAlt": "English Term Notes 2027, Grades 3 to 13, free download",
       "title": "English Term Notes 2027 for Grades 3 to 13",
       "metaTitle": "English Term Notes 2027 (Schemes of Work), Grades 3 to 13",
-      "description": "Free week-by-week English term notes for 2027, Grades 3 to 13, in colour and in plain black and white, for Sinhala and Tamil schools and for Muslim schools.",
-      "keywords": "English term notes 2027, scheme of work 2027 Sri Lanka, grade 6 term notes new syllabus, term plan 2027, General English term notes, Muslim schools term notes 2027, Muslim school calendar 2027",
+      "description": "Free week-by-week English term notes for 2027, Grades 3 to 13, with O/L and A/L Literature, in colour and plain, for Sinhala, Tamil and Muslim schools.",
+      "keywords": "English term notes 2027, scheme of work 2027 Sri Lanka, grade 6 term notes new syllabus, term plan 2027, General English term notes, Muslim schools term notes 2027, Muslim school calendar 2027, O/L English Literature term notes 2027, A/L English Literature term notes 2027",
       "kicker": "Teacher Resources",
       "kind": "teacher-resource",
       "schema": "LearningResource",
@@ -22,7 +22,7 @@
         "url": "teacher-resources/"
       },
       "hero": {
-        "text": "Free week-by-week term notes for every grade from 3 to 13, in colour or plain black and white, for the Sinhala and Tamil school calendar and the Muslim school calendar."
+        "text": "Free week-by-week term notes for every grade from 3 to 13, in colour or plain black and white, for the Sinhala and Tamil school calendar and the Muslim school calendar. English Literature for O/L and A/L is included."
       },
       "blocks": [
         {
@@ -114,6 +114,52 @@
           ]
         },
         {
+          "type": "table",
+          "heading": "English Literature, Grades 10 to 13",
+          "caption": "English Literature term notes for 2027. Every file is a PDF. Grades 10 and 11 are O/L (Appreciation of English Literary Texts); Grades 12 and 13 are A/L.",
+          "columns": [
+            "Grade",
+            "What it covers",
+            "Sinhala and Tamil schools",
+            "Muslim schools"
+          ],
+          "rows": [
+            [
+              "**Grade 10**",
+              "O/L: 11 poems, 4 prose texts, The Bear and the start of the class novel",
+              "[Literature Grade 10 colour](assets/downloads/teacher/term-notes-2027/english-literature-grade-10-term-notes-2027-colour.pdf) · [Literature Grade 10 plain](assets/downloads/teacher/term-notes-2027/english-literature-grade-10-term-notes-2027.pdf)",
+              "[Literature Grade 10 colour (Muslim schools)](assets/downloads/teacher/term-notes-2027/english-literature-grade-10-term-notes-2027-muslim-schools-colour.pdf) · [Literature Grade 10 plain (Muslim schools)](assets/downloads/teacher/term-notes-2027/english-literature-grade-10-term-notes-2027-muslim-schools.pdf)"
+            ],
+            [
+              "**Grade 11**",
+              "O/L: 9 poems, Twilight of a Crane, the class novel and exam practice",
+              "[Literature Grade 11 colour](assets/downloads/teacher/term-notes-2027/english-literature-grade-11-term-notes-2027-colour.pdf) · [Literature Grade 11 plain](assets/downloads/teacher/term-notes-2027/english-literature-grade-11-term-notes-2027.pdf)",
+              "[Literature Grade 11 colour (Muslim schools)](assets/downloads/teacher/term-notes-2027/english-literature-grade-11-term-notes-2027-muslim-schools-colour.pdf) · [Literature Grade 11 plain (Muslim schools)](assets/downloads/teacher/term-notes-2027/english-literature-grade-11-term-notes-2027-muslim-schools.pdf)"
+            ],
+            [
+              "**Grade 12**",
+              "A/L: 12 poems, 3 short stories, Othello, The Glass Menagerie, Tess of the d’Urbervilles",
+              "[Literature Grade 12 colour](assets/downloads/teacher/term-notes-2027/english-literature-grade-12-term-notes-2027-colour.pdf) · [Literature Grade 12 plain](assets/downloads/teacher/term-notes-2027/english-literature-grade-12-term-notes-2027.pdf)",
+              "[Literature Grade 12 colour (Muslim schools)](assets/downloads/teacher/term-notes-2027/english-literature-grade-12-term-notes-2027-muslim-schools-colour.pdf) · [Literature Grade 12 plain (Muslim schools)](assets/downloads/teacher/term-notes-2027/english-literature-grade-12-term-notes-2027-muslim-schools.pdf)"
+            ],
+            [
+              "**Grade 13**",
+              "A/L: 12 poems, 3 short stories, Nectar in a Sieve, language work",
+              "[Literature Grade 13 colour](assets/downloads/teacher/term-notes-2027/english-literature-grade-13-term-notes-2027-colour.pdf) · [Literature Grade 13 plain](assets/downloads/teacher/term-notes-2027/english-literature-grade-13-term-notes-2027.pdf)",
+              "[Literature Grade 13 colour (Muslim schools)](assets/downloads/teacher/term-notes-2027/english-literature-grade-13-term-notes-2027-muslim-schools-colour.pdf) · [Literature Grade 13 plain (Muslim schools)](assets/downloads/teacher/term-notes-2027/english-literature-grade-13-term-notes-2027-muslim-schools.pdf)"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "note",
+          "title": "All Literature term notes in one file",
+          "text": [
+            "**Sinhala and Tamil schools:** [all 4 in colour (ZIP, 242 KB)](assets/downloads/teacher/term-notes-2027/english-literature-term-notes-2027-grades-10-13-colour.zip) · [all 4 plain (ZIP, 218 KB)](assets/downloads/teacher/term-notes-2027/english-literature-term-notes-2027-grades-10-13-plain.zip)",
+            "**Muslim schools:** [all 4 in colour (ZIP, 246 KB)](assets/downloads/teacher/term-notes-2027/english-literature-term-notes-2027-grades-10-13-muslim-schools-colour.zip) · [all 4 plain (ZIP, 222 KB)](assets/downloads/teacher/term-notes-2027/english-literature-term-notes-2027-grades-10-13-muslim-schools-plain.zip)"
+          ]
+        },
+        {
           "type": "prose",
           "heading": "What is in each file",
           "text": [
@@ -127,6 +173,8 @@
           "bullets": [
             "**Grade 6 follows the new syllabus.** The three First Term modules are taught in rotation: Lesson 1 of Modules 1, 2 and 3, then Lesson 2 of each, and so on. The Second and Third Term pages are planning grids for you to fill in.",
             "**Grade 3 begins with the Writing Practice Book** in Weeks 1 to 3. The Pupil's Book units follow from Week 4.",
+            "**O/L Literature works with any of the three prescribed novels.** Write your class novel in the space given. The NIE syllabus has no competency numbers for this subject, so the notes give its learning outcomes instead.",
+            "**A/L Literature: check your batch.** Each term shows the A/L batch it is for. If your school teaches a different play or novel, change the title and keep the same periods.",
             "**Choose the right calendar.** The dates follow the Ministry of Education calendar for 2027 (Circular 31/2026). In the Muslim schools version, the First Term runs in three phases and the Second Term in two, with the vacations shown in the year at a glance.",
             "**Adjust the notes to your own class.** School events, holidays and the number of English periods differ from school to school."
           ]
