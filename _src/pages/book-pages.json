@@ -1057,14 +1057,11 @@
         {
           "type": "relatedBooks",
           "books": [
-            "phonics-sri-lankan",
-            "my-big-alphabet-practice-book",
-            "grammar-for-primary",
-            "scholarship-english-made-easy"
+            "speak-up-spoken-english-tutes-pack"
           ],
-          "heading": "Related books",
+          "heading": "Others in this category",
           "text": [
-            "More from RCF Publications for the same readers."
+            "More spoken english from RCF Publications."
           ]
         },
         {
@@ -1074,6 +1071,87 @@
           "eyebrow": "Bank transfer",
           "intro": [
             "Open the panel below when you are ready to buy. Quote the product code PUB-301 so we know which book you have paid for."
+          ]
+        },
+        {
+          "type": "cards",
+          "heading": "Keep looking",
+          "columns": "2",
+          "items": [
+            {
+              "title": "All RCF Publications",
+              "url": "rcf-publications/",
+              "text": [
+                "Every published title: school support books, study guides, grammar, spoken English and teacher lesson plan books."
+              ]
+            },
+            {
+              "title": "Free lesson plans and resources",
+              "url": "teacher-resources/",
+              "text": [
+                "Free material for teachers, including five complete lessons from each Teacher's Lesson Plan Book."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "rcf-publications/speak-up-spoken-english-tutes-pack",
+      "title": "Speak Up! Spoken English Tutes Pack: Three-Month Course for Grades 6 to 11",
+      "metaTitle": "Speak Up! Spoken English Tutes Pack | RCF Publications",
+      "description": "A complete three-month spoken English course for tuition teachers, ready to photocopy and teach.",
+      "ogImage": "assets/img/social/og-speak-up-tutes-pack.png",
+      "ogImageAlt": "Speak Up! Spoken English Tutes Pack, cover and sample pages, Rs. 500",
+      "tags": [
+        "Spoken English",
+        "RCF Publications",
+        "R. C. Fernando"
+      ],
+      "hero": {
+        "text": "For Tuition teachers and spoken English teachers, Grades 6 to 11. 138 pages. PDF eBook — Rs. 500/=",
+        "buttons": [
+          {
+            "label": "All publications",
+            "url": "rcf-publications/",
+            "style": "btn--ghost-light"
+          }
+        ]
+      },
+      "blocks": [
+        {
+          "type": "publications-catalogue",
+          "bookIds": [
+            "speak-up-spoken-english-tutes-pack"
+          ],
+          "heading": "The book"
+        },
+        {
+          "type": "prose",
+          "heading": "About this book",
+          "text": [
+            "A complete three-month spoken English course for tuition teachers, ready to photocopy and teach. It is planned for thirteen weeks at two hours a week, which makes twenty-six hours in all. There are twelve weekly tutes of eight pages each, with Sinhala meanings and explanations. The first hour of each tute builds a sentence pattern through key sentences, drills, words, pronunciation and reading aloud.",
+            "The second hour uses it in real life: meeting people, directions, phone calls, shopping, telling a story, travel, health and interviews. Everything is led from the front, so the course works in large classes where pair and group work is difficult. The last week has revision, a speaking test and a certificate.",
+            "The pack is two PDF files: 106 pages of student tutes and a 32-page Teacher's Guide with a two-hour lesson plan, drill scripts, listening scripts and answers. The teacher who buys the pack may photocopy the tutes for his or her own students."
+          ]
+        },
+        {
+          "type": "relatedBooks",
+          "books": [
+            "lets-talk-primary"
+          ],
+          "heading": "Others in this category",
+          "text": [
+            "More spoken english from RCF Publications."
+          ]
+        },
+        {
+          "type": "payment-instructions",
+          "purpose": "publication",
+          "heading": "How to buy this book",
+          "eyebrow": "Bank transfer",
+          "intro": [
+            "Open the panel below when you are ready to buy. Quote the product code PUB-302 so we know which book you have paid for."
           ]
         },
         {
