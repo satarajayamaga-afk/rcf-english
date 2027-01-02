@@ -805,6 +805,43 @@
     },
     {
       "type": "cards",
+      "id": "science-with-sonali",
+      "heading": "Science with Sonali Teacher",
+      "eyebrow": "Follow us on Facebook",
+      "variant": "tint",
+      "columns": "2",
+      "intro": [
+        "Science for Grade 6 learners, in English and Sinhala medium, by Sonali Fernando (BSc). Follow the page for the daily **1 Minute Science** videos, quick quizzes and notes on the new syllabus."
+      ],
+      "items": [
+        {
+          "title": "Science with Sonali Teacher on Facebook",
+          "icon": "SCI",
+          "url": "https://www.facebook.com/profile.php?id=61597448016691",
+          "accent": true,
+          "more": "Follow the page on Facebook",
+          "text": [
+            "Short science videos with Nethmi and Kavindu, a quiz question with every episode, and help for pupils and parents."
+          ],
+          "bullets": [
+            "1 Minute Science: a new episode every day",
+            "English and Sinhala medium",
+            "Free to follow, with nothing to join"
+          ]
+        },
+        {
+          "title": "Grade 6 Science support books",
+          "icon": "BK",
+          "url": "rcf-publications/grade-6-science-term-1-english/",
+          "more": "See the books",
+          "text": [
+            "Sonali Teacher's First Term support books for the new Grade 6 Science syllabus, in an English-medium and a Sinhala-medium edition."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "cards",
       "id": "global-english",
       "heading": "Explore Global English",
       "eyebrow": "New section for international learners",
